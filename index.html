@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocolo Limiar</title>
+<meta name="description" content="Protocolo gamificado de 90 dias para resetar hábitos de estímulo e reconstruir o desempenho cognitivo, com testes de laboratório, missões diárias, XP e o modo Tudo ou nada.">
+<meta name="theme-color" content="#08121C">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Protocolo Limiar">
+<meta property="og:description" content="Protocolo de 90 dias para resetar hábitos de estímulo e reconstruir o desempenho cognitivo.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+:root{/* Limiar, console de neuroimagem à noite. Três camadas de tinta azul-marinho. Calor (laranja a âmbar) só para ativação e ação principal; frio (azul) para repouso e estrutura. A peça grande é o traçado do potencial de ação; o resto fica quieto. */
+--bg:#08121C;--panel:#0D1B29;--raise:#132638;--sunk:#0A1622;
+--line:#1A2D40;--line2:#27425C;--edge:#506E8A;
+--text:#E8EEF3;--soft:#C2CFDA;--mute:#8CA1B4;
+--hot:#FF7A1F;--hot2:#FFC53D;--hot-ink:#1C0C02;--cold:#4C8DFF;--cold2:#8FD3FF;--bad:#FF5C77;--good:#3DDC97;
+--hot-soft:rgba(255,122,31,.13);--cold-soft:rgba(76,141,255,.16);--good-soft:rgba(61,220,151,.13);--bad-soft:rgba(255,92,119,.14);
+--r2:12px;--r3:18px;
+--f:"DM Sans","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--f);-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body.lock{overflow:hidden}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance;font-weight:600;letter-spacing:-.015em}
+p,ul,ol,dl,dd{margin:0}
+a{color:var(--cold2);text-underline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--hot2);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r2);border:1px solid var(--edge);background:var(--raise);color:var(--text);font-weight:600;font-size:15px;text-decoration:none;transition:background-color .15s,border-color .15s,transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--hot);border-color:var(--hot);color:var(--hot-ink);box-shadow:0 10px 26px -12px rgba(255,122,31,.7)}
+.btn.soft{background:var(--hot-soft);border-color:rgba(255,122,31,.42);color:var(--hot2)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px;border-radius:10px}
+.btn.danger{background:transparent;border-color:rgba(255,92,119,.6);color:var(--bad)}
+.btn:disabled{opacity:.45;pointer-events:none}
+@media (hover:hover){.btn:hover{background:#18304A}.btn.pri:hover{background:#FF8B3C;border-color:#FF8B3C}.btn.soft:hover{background:rgba(255,122,31,.2)}.btn.danger:hover{background:var(--bad-soft)}}
+.mute{color:var(--mute)}.small{font-size:14px;line-height:1.5}.lbl{font-size:13px;font-weight:500;color:var(--mute);letter-spacing:.01em}.num{text-align:right}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:var(--raise);color:var(--soft);font-size:13px;font-weight:600;white-space:nowrap}
+.chip.hot{background:var(--hot-soft);color:var(--hot2)}.chip.cold{background:var(--cold-soft);color:var(--cold2)}.chip.bad{background:var(--bad-soft);color:var(--bad)}.chip.ok{background:var(--good-soft);color:var(--good)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font:16px/1.6 sans-serif;color:#E8EEF3">O Limiar precisa de JavaScript para funcionar. Ative o JavaScript no navegador e recarregue a página.</p></noscript>
+<style>
+.top{position:sticky;top:0;z-index:30;background:rgba(8,18,28,.84);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line)}
+.top::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:var(--day,0%);background:linear-gradient(90deg,var(--cold),var(--hot2));border-radius:0 2px 2px 0}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px}
+.mark{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.18em}
+.mark svg{width:28px;height:19px}
+.top .sp{flex:1}
+.top-day{font-size:14px;color:var(--mute);white-space:nowrap}
+.tpill{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:220px;height:32px;padding:0 12px;border-radius:999px;background:var(--hot-soft);border:1px solid rgba(255,122,31,.45);color:var(--hot2);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.tpill svg{flex:none}.tp-n{overflow:hidden;text-overflow:ellipsis;min-width:0}.tpill b{font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.tp-n{display:none}}
+.icon-btn{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;border:0;background:transparent;color:var(--soft)}
+@media (hover:hover){.icon-btn:hover{background:var(--raise);color:var(--text)}}
+</style>
+<header class="top"><div class="wrap">
+<a class="mark" href="#inicio" id="mark" aria-label="Limiar, início"><svg viewBox="0 0 26 18" aria-hidden="true"><path d="M1 13h7l2-3 2 7 3-16 2 12 1.5-3H25" fill="none" stroke="#FF7A1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>LIMIAR</a>
+<span class="sp"></span>
+<span class="top-day" id="top-day"></span>
+<a class="tpill" id="top-timer" href="#missoes" hidden></a>
+<button class="icon-btn" id="btn-settings" type="button" aria-label="Ajustes" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
+</div></header>
+
+<main id="main">
+<style>
+.hero{padding-top:28px;padding-bottom:16px}
+.trace{display:block;width:100%;height:auto;overflow:visible}
+.trace .gl{stroke:var(--line);stroke-width:1}
+.trace .thr{stroke:var(--hot2);stroke-width:1.5;stroke-dasharray:7 7;opacity:.75}
+.trace .rst{stroke:var(--mute);stroke-width:1.2;stroke-dasharray:2 7;opacity:.6}
+.trace text{fill:var(--mute);font:500 22px var(--f)}
+.trace .tl{fill:var(--hot2)}
+.trace .wave{fill:none;stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,140,40,.5))}
+.trace .ghost{fill:none;stroke:var(--hot2);stroke-width:2.2;stroke-dasharray:2 8;stroke-linecap:round;opacity:.5}
+.trace .area{opacity:.16}
+@media (min-width:560px){.trace text{font-size:16px}.trace .wave{stroke-width:3.2}}
+@media (min-width:700px){.trace text{font-size:11px}.trace .wave{stroke-width:2.8}}
+.sweep{stroke-dasharray:1;animation:sweep 2.6s cubic-bezier(.6,0,.2,1) .2s both}
+@keyframes sweep{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.hero h1{font-size:clamp(38px,10.5vw,62px);margin:28px 0 18px;letter-spacing:-.035em;line-height:1.03}
+.lede{font-size:17px;line-height:1.65;color:var(--soft);max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media (max-width:520px){.cta .btn{flex:1 1 100%}}
+.sec{padding-top:60px}
+.sec>h2{font-size:26px;margin-bottom:22px;letter-spacing:-.02em}
+.steps{list-style:none;padding:0;display:grid}
+.steps li{position:relative;display:grid;grid-template-columns:76px 1fr;gap:30px;padding:0 0 30px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:81px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cold)}
+.steps li:has(.mv.hi)::before{background:var(--hot);border-color:var(--hot2)}
+.steps li::after{content:"";position:absolute;left:86px;top:22px;bottom:-4px;width:2px;background:var(--line2)}
+.steps li:last-child::after{display:none}
+.steps .mv{font-weight:600;font-size:15px;color:var(--cold2);padding-top:1px;font-variant-numeric:tabular-nums}
+.steps .mv.hi{color:var(--hot2)}
+.steps h3{font-size:19px}
+.steps h3 span{font-weight:500;color:var(--mute);font-size:14px;margin-left:8px}
+.steps p{margin-top:6px;color:var(--soft);font-size:15.5px;line-height:1.6}
+.measure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.measure div{padding:16px;border:1px solid var(--line);border-radius:var(--r2);background:var(--panel)}
+.measure b{display:block;font-size:16px;margin-bottom:4px;font-weight:600}
+.measure span{font-size:14px;line-height:1.5;color:var(--mute)}
+.modes{display:grid;gap:12px}
+@media (min-width:640px){.measure{grid-template-columns:repeat(3,minmax(0,1fr))}.modes{grid-template-columns:1fr 1fr}}
+.mode-box{padding:20px;border:1px solid var(--line);border-radius:var(--r3);background:var(--panel)}
+.mode-box.tudo{border-color:rgba(255,122,31,.5);background:linear-gradient(var(--hot-soft),var(--hot-soft)),var(--panel)}
+.mode-box h3{font-size:19px;margin-bottom:10px}
+.mode-box ul{padding-left:20px;color:var(--soft);font-size:15.5px;line-height:1.55;display:grid;gap:6px}
+.mode-note{margin-top:18px;color:var(--soft);font-size:15px;line-height:1.65;max-width:62ch}
+.foot{padding:36px 0 28px;color:var(--mute);font-size:13.5px;line-height:1.6;max-width:62ch}
+</style>
+<section data-view="inicio" id="v-inicio">
+<div class="wrap hero" id="landing">
+<svg class="trace" viewBox="0 0 600 220" role="img" aria-label="Traçado de um potencial de ação: sai do repouso em −70 mV, cruza o limiar de −55 mV e dispara até +40 mV">
+<defs><linearGradient id="g-hero" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="220"><stop offset="0" style="stop-color:#FFC53D"/><stop offset=".6956" style="stop-color:#FF7A1F"/><stop offset=".6956" style="stop-color:#8FD3FF"/><stop offset="1" style="stop-color:#4C8DFF"/></linearGradient></defs>
+<g><line class="gl" x1="100" x2="100" y1="0" y2="220"/><line class="gl" x1="200" x2="200" y1="0" y2="220"/><line class="gl" x1="300" x2="300" y1="0" y2="220"/><line class="gl" x1="400" x2="400" y1="0" y2="220"/><line class="gl" x1="500" x2="500" y1="0" y2="220"/><line class="gl" x1="0" x2="600" y1="27.2" y2="27.2"/><line class="gl" x1="0" x2="600" y1="80.2" y2="80.2"/></g>
+<line class="rst" x1="0" x2="600" y1="172.9" y2="172.9"/>
+<line class="thr" x1="0" x2="600" y1="153" y2="153"/>
+<text x="4" y="22">+40 mV</text><text x="4" y="75">0 mV</text>
+<text class="tl" x="596" y="147" text-anchor="end">limiar −55 mV</text>
+<text x="596" y="196" text-anchor="end">repouso −70 mV</text>
+<path class="wave sweep" pathLength="1" stroke="url(#g-hero)" d="M0.0 172.9L5.0 172.9L10.0 172.9L15.0 172.9L20.0 172.9L25.0 172.9L30.0 172.9L35.0 172.9L40.0 172.9L45.0 172.9L50.0 172.9L55.0 172.9L60.0 172.9L65.0 172.9L70.0 172.9L75.0 172.9L80.0 172.9L85.0 172.9L90.0 172.9L95.0 172.9L100.0 172.9L105.0 172.9L110.0 172.9L115.0 172.9L120.0 172.9L125.0 172.9L130.0 172.9L135.0 172.9L140.0 172.9L145.0 172.9L150.0 172.9L155.0 172.9L160.0 172.9L165.0 172.9L170.0 172.9L175.0 172.9L180.0 172.9L185.0 172.9L186.0 172.9L187.0 172.9L187.9 172.9L188.9 172.9L189.8 172.9L190.8 172.9L191.8 172.9L192.7 170.8L193.7 168.1L194.6 165.7L195.6 163.5L196.6 161.6L197.5 159.8L198.5 158.2L199.4 156.8L200.0 156.0L201.4 154.4L202.3 153.4L203.3 152.6L204.2 151.8L205.0 151.3L206.2 150.7L207.1 150.2L208.1 149.9L209.0 149.6L210.0 149.4L211.0 149.2L211.9 148.9L212.9 148.6L213.8 148.0L214.8 147.1L215.8 145.5L216.7 143.0L217.7 139.1L218.6 133.5L219.6 125.7L220.6 115.7L221.5 103.4L222.5 89.3L223.4 74.2L224.4 59.3L225.0 50.8L226.3 35.9L227.3 30.1L228.2 29.3L229.2 31.1L230.0 33.8L231.1 39.4L232.1 45.6L233.0 52.9L234.0 61.1L235.0 70.0L235.9 79.3L236.9 88.7L237.8 98.1L238.8 107.2L239.8 115.9L240.7 124.0L241.7 131.5L242.6 138.3L243.6 144.4L244.6 149.8L245.5 154.6L246.5 158.7L247.4 162.3L248.4 165.3L249.4 168.0L250.0 169.5L251.3 172.1L252.2 173.8L253.2 175.2L254.2 176.4L255.0 177.4L256.1 178.5L257.0 179.3L258.0 180.0L259.0 180.7L259.9 181.3L260.9 181.8L261.8 182.2L262.8 182.5L263.8 182.8L264.7 183.1L265.7 183.2L266.6 183.3L267.6 183.4L268.6 183.3L269.5 183.3L270.0 183.2L271.4 183.0L272.4 182.7L273.4 182.5L274.3 182.2L275.0 181.9L276.2 181.5L277.2 181.1L278.2 180.7L279.1 180.2L280.0 179.8L281.0 179.3L282.0 178.9L283.0 178.4L283.9 178.0L284.9 177.5L285.8 177.1L286.8 176.7L287.8 176.3L288.7 175.9L289.7 175.5L290.6 175.1L291.6 174.8L292.6 174.5L293.5 174.2L294.5 173.9L295.0 173.8L296.4 173.4L297.4 173.2L298.3 173.0L299.3 172.9L300.0 172.8L301.2 172.6L302.2 172.5L303.1 172.4L304.1 172.3L305.0 172.2L306.0 172.2L307.0 172.1L307.9 172.1L308.9 172.0L309.8 172.0L310.8 172.0L311.8 172.0L312.7 172.0L313.7 172.0L314.6 172.0L315.6 172.0L316.6 172.0L317.5 172.0L318.5 172.1L319.4 172.1L320.0 172.1L321.4 172.1L322.3 172.1L323.3 172.2L324.2 172.2L325.0 172.2L326.2 172.2L327.1 172.2L328.1 172.3L329.0 172.3L330.0 172.3L331.0 172.3L331.9 172.4L332.9 172.4L333.8 172.4L334.8 172.4L335.8 172.4L336.7 172.4L337.7 172.5L338.6 172.5L339.6 172.5L340.6 172.5L341.5 172.5L342.5 172.5L343.4 172.6L344.4 172.6L345.0 172.6L346.3 172.6L347.3 172.6L348.2 172.6L349.2 172.6L350.0 172.6L351.1 172.6L352.1 172.7L353.0 172.7L354.0 172.7L355.0 172.7L355.9 172.7L356.9 172.7L357.8 172.7L358.8 172.7L359.8 172.7L360.7 172.7L361.7 172.7L362.6 172.7L363.6 172.7L364.6 172.8L365.5 172.8L366.5 172.8L367.4 172.8L368.4 172.8L369.4 172.8L370.0 172.8L371.3 172.8L372.2 172.8L373.2 172.8L374.2 172.8L375.0 172.8L376.1 172.8L377.0 172.8L380.0 172.8L385.0 172.8L390.0 172.8L395.0 172.9L400.0 172.9L405.0 172.9L410.0 172.9L415.0 172.9L420.0 172.9L425.0 172.9L430.0 172.9L435.0 172.9L440.0 172.9L445.0 172.9L450.0 172.9L455.0 172.9L460.0 172.9L465.0 172.9L470.0 172.9L475.0 172.9L480.0 172.9L485.0 172.9L490.0 172.9L495.0 172.9L500.0 172.9L505.0 172.9L510.0 172.9L515.0 172.9L520.0 172.9L525.0 172.9L530.0 172.9L535.0 172.9L540.0 172.9L545.0 172.9L550.0 172.9L555.0 172.9L560.0 172.9L565.0 172.9L570.0 172.9L575.0 172.9L580.0 172.9L585.0 172.9L590.0 172.9L595.0 172.9L600.0 172.9"/>
+</svg>
+<h1>O neurônio não dispara pela metade.</h1>
+<p class="lede">Ou cruza o limiar, ou nada acontece. O Limiar é um protocolo de 90 dias que desmonta os hábitos que mantêm seu cérebro na média e reconstrói a base com método: sono, exercício, atenção e prática deliberada. Cada etapa é medida com testes cognitivos de laboratório.</p>
+<div class="cta"><button class="btn pri" type="button" data-start>Começar o diagnóstico</button><a class="btn" href="#ciencia">Ver a ciência</a></div>
+
+<div class="sec"><h2>Cinco fases, um traçado</h2>
+<ol class="steps">
+<li><span class="mv">−70 mV</span><div><h3>Diagnóstico<span>dia 0</span></h3><p>Repouso. Quatro testes e um questionário definem sua linha de base.</p></div></li>
+<li><span class="mv">−80 mV</span><div><h3>Reset<span>dias 1 a 14</span></h3><p>Período refratário. Zero vídeo curto e feed, sono ancorado, tédio tolerado. O cérebro para de responder a estímulo barato.</p></div></li>
+<li><span class="mv">−55 mV</span><div><h3>Fundação<span>dias 15 a 42</span></h3><p>Despolarização. Aeróbico, treino de atenção, foco de 45 min e recuperação ativa.</p></div></li>
+<li><span class="mv hi">0 mV</span><div><h3>Forja<span>dias 43 a 76</span></h3><p>Disparo. Foco de 90 min, prática deliberada na sua habilidade e desconforto voluntário.</p></div></li>
+<li><span class="mv hi">+40 mV</span><div><h3>Ápice<span>dias 77 a 90</span></h3><p>Pico. Ensinar o que aprendeu e refazer os testes. O dia 90 compara você com você.</p></div></li>
+</ol></div>
+
+<div class="sec"><h2>O que é medido</h2>
+<div class="measure">
+<div><b>Velocidade</b><span>Reflexo: tempo de reação e lapsos, em milissegundos.</span></div>
+<div><b>Memória</b><span>Sequência: quantos blocos você retém na ordem.</span></div>
+<div><b>Controle</b><span>Stroop: o custo de frear a leitura automática.</span></div>
+<div><b>Foco</b><span>N-back: atualizar a memória sem perder o fio.</span></div>
+<div><b>Substrato</b><span>Sono, exercício, luz e cafeína, pelo que você registra.</span></div>
+<div><b>Resiliência</b><span>Tédio, desconforto, registro e dias seguidos.</span></div>
+</div></div>
+
+<div class="sec"><h2>Dois modos</h2>
+<div class="modes">
+<div class="mode-box"><h3>Padrão</h3><ul><li>Até 3 missões perdidas por dia sem quebrar a sequência.</li><li>Missão perdida não custa XP.</li></ul></div>
+<div class="mode-box tudo"><h3>Tudo ou nada</h3><ul><li>1 falha tolerada por dia.</li><li>Cada missão perdida custa o dobro do XP que valeria.</li><li>Sair do modo custa 500 XP.</li></ul></div>
+</div>
+<p class="mode-note">Perdas pesam cerca de duas vezes mais que ganhos equivalentes (Kahneman e Tversky, 1979). Os apps que disputam sua atenção usam essa assimetria contra você. O Limiar usa a mesma assimetria a favor do seu objetivo.</p>
+</div>
+<div class="cta"><button class="btn pri" type="button" data-start>Começar o diagnóstico</button></div>
+<p class="foot">O Limiar não trata nenhuma condição de saúde. Insônia, TDAH, depressão ou ansiedade persistentes pedem avaliação profissional.</p>
+</div>
+
+<style>
+.setup{padding:28px 16px 48px;max-width:600px}
+.sbar{display:flex;align-items:center;gap:14px;margin-bottom:26px;font-size:14px;color:var(--mute)}
+.sbar .bar{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.sbar .bar i{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--hot),var(--hot2));border-radius:2px;transition:width .3s}
+.step{border:0;padding:0;margin:0;min-width:0;display:grid;gap:20px}
+.step>h2{font-size:30px;letter-spacing:-.025em}
+.step>p{color:var(--soft)}
+.field{display:grid;gap:10px}
+.field>label{font-weight:600;font-size:15px}
+.inp{width:100%;min-height:52px;padding:12px 16px;border-radius:var(--r2);border:1px solid var(--edge);background:var(--sunk);color:var(--text);transition:border-color .15s,box-shadow .15s}
+.inp:focus{outline:none;border-color:var(--hot2);box-shadow:0 0 0 3px rgba(255,197,61,.2)}
+textarea.inp{min-height:104px;resize:vertical;line-height:1.5}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{position:relative;display:inline-flex}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);font-size:15px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.opt input:checked+span{background:var(--hot-soft);border-color:var(--hot);color:var(--hot2);font-weight:600}
+.opt input:focus-visible+span{outline:2px solid var(--hot2);outline-offset:2px}
+.skillchips button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);font-size:15px;transition:background-color .15s,border-color .15s}
+.skillchips button.on{background:var(--hot-soft);border-color:var(--hot);color:var(--hot2);font-weight:600}
+.q{border:0;margin:0;padding:20px 0 0;border-top:1px solid var(--line);min-width:0}
+.q legend{padding:0;font-weight:600;font-size:16px;line-height:1.4;margin-bottom:12px;float:left;width:100%}
+.q .opts{clear:both}
+.mcard{display:block;position:relative;padding:18px;border:1px solid var(--edge);border-radius:var(--r3);background:var(--panel);cursor:pointer;transition:border-color .15s,background-color .15s}
+.mcard input{position:absolute;opacity:0;margin:0}
+.mcard:has(input:checked){border-color:var(--hot);background:linear-gradient(var(--hot-soft),var(--hot-soft)),var(--panel);box-shadow:inset 0 0 0 1px var(--hot)}
+.mcard:has(input:focus-visible){outline:2px solid var(--hot2);outline-offset:2px}
+.mcard b{display:block;font-size:19px;margin-bottom:8px;font-weight:600}
+.mcard ul{padding-left:20px;color:var(--soft);font-size:15px;line-height:1.55;display:grid;gap:4px}
+.contract{padding:22px 22px 22px 26px;border:1px solid var(--line);border-radius:var(--r3);background:var(--panel);box-shadow:inset 3px 0 0 var(--hot);font-size:18px;line-height:1.6}
+.err{color:var(--bad);font-weight:600;min-height:1.4em;margin-top:14px}
+.srow{display:flex;gap:12px;justify-content:space-between;margin-top:10px}
+.srow .btn.pri{margin-left:auto}
+</style>
+<div class="wrap setup" id="setup" hidden>
+<div class="sbar"><span id="setup-count">Passo 1 de 4</span><div class="bar"><i id="setup-prog"></i></div></div>
+<form id="setup-form" novalidate>
+<fieldset class="step" data-step="1">
+<h2>Identificação</h2>
+<div class="field"><label for="f-name">Como quer ser chamado?</label><input class="inp" id="f-name" maxlength="40" autocomplete="nickname" placeholder="Nome ou codinome"></div>
+<div class="field"><label for="f-skill">Que habilidade você vai forjar?</label>
+<div class="opts skillchips" id="skill-chips"><button type="button" data-v="Programação">Programação</button><button type="button" data-v="Idioma">Idioma</button><button type="button" data-v="Instrumento">Instrumento</button><button type="button" data-v="Estudos">Estudos</button><button type="button" data-v="Escrita">Escrita</button><button type="button" data-v="Esporte">Esporte</button></div>
+<input class="inp" id="f-skill" maxlength="60" placeholder="Ou escreva a sua"></div>
+<div class="field"><label for="f-wake">Horário fixo de despertar</label><input class="inp" id="f-wake" type="time" value="06:30"></div>
+</fieldset>
+<fieldset class="step" data-step="2" hidden>
+<h2>Substrato</h2>
+<p>Responda com o que você faz hoje. Ninguém está vendo.</p>
+<div id="quiz"></div>
+</fieldset>
+<fieldset class="step" data-step="3" hidden>
+<h2>Modo</h2>
+<p>Escolha quanto o placar pode doer. Dá para trocar depois, mas sair do Tudo ou nada custa caro.</p>
+<label class="mcard"><input type="radio" name="f-mode" value="tudo" checked><b>Tudo ou nada</b><ul><li>1 falha tolerada por dia.</li><li>Cada missão perdida custa 2× o XP dela.</li><li>Dia sem registro é dia perdido, com XP perdido.</li><li>Sair do modo custa 500 XP.</li></ul></label>
+<label class="mcard"><input type="radio" name="f-mode" value="padrao"><b>Padrão</b><ul><li>Até 3 falhas toleradas por dia.</li><li>Missão perdida não custa XP.</li><li>Dia sem registro quebra a sequência.</li></ul></label>
+</fieldset>
+<fieldset class="step" data-step="4" hidden>
+<h2>Contrato</h2>
+<p class="contract">Eu, <b id="contract-name">você</b>, aceito ser medido. Por 90 dias, o placar decide e o humor não vota.</p>
+<div class="field"><label for="f-stake">O que você perde se desistir?</label><textarea class="inp" id="f-stake" maxlength="200" placeholder="Ex.: doar R$ 100 para a torcida rival. Conte para alguém, senão não vale."></textarea></div>
+<div class="field"><label for="f-sign">Digite ACEITO para assinar</label><input class="inp" id="f-sign" autocomplete="off" autocapitalize="characters"></div>
+</fieldset>
+<p class="err" id="setup-err" role="alert"></p>
+<div class="srow"><button class="btn" type="button" id="setup-back">Voltar</button><button class="btn pri" type="submit" id="setup-next">Continuar</button></div>
+</form>
+</div>
+</section>
+
+<style>
+.page{padding:26px 16px 44px;display:grid;gap:22px}
+.mhead{display:grid;gap:12px}
+.mhead h1{font-size:clamp(34px,9vw,46px);letter-spacing:-.03em}
+.pot{position:relative;padding:22px 20px 20px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--panel);background:radial-gradient(120% 90% at 100% 0%,rgba(255,122,31,calc(.05 + var(--act,0) * .18)),transparent 65%),var(--panel)}
+.pot-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.pot-mv{font-size:clamp(54px,16.5vw,78px);font-weight:500;line-height:.95;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.pot-mv small{font-size:.3em;font-weight:500;color:var(--mute);margin-left:8px;letter-spacing:0}
+.pot-ix{text-align:right;display:grid;justify-items:end;gap:7px}
+.pot-ix b{font-size:34px;font-weight:500;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pot .trace{width:calc(100% + 12px);margin:18px -6px 6px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 14px;font-size:13px;color:var(--mute)}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key span::before{content:"";width:20px;border-top:2px dotted var(--mute)}
+.key .gh::before{border-top-color:var(--hot2)}
+.pot .wave{stroke-dasharray:1}
+.pot-line{font-size:15.5px;line-height:1.6;color:var(--soft)}
+.pot-line b{color:var(--text);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;background:var(--line)}
+@media (min-width:640px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{padding:18px 16px;background:var(--panel);display:grid;gap:4px;align-content:start}
+.stat b{font-size:25px;font-weight:600;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.xpbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.xpbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--hot),var(--hot2))}
+.laudo{position:relative;padding:18px 20px 18px 26px;border:1px solid var(--line);border-radius:var(--r3);background:var(--panel)}
+.laudo::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:var(--hot)}
+.laudo p+p{font-size:18px;line-height:1.5;margin-top:8px}
+.card{padding:20px;border:1px solid var(--line);border-radius:var(--r3);background:var(--panel)}
+.card>h2,.card-h h2{font-size:20px}
+.card>h2{margin-bottom:14px}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--hot),var(--hot2));transition:width .3s}
+.pend{list-style:none;padding:0;margin-top:16px;display:grid;gap:10px;font-size:15px;color:var(--soft)}
+.pend li::before{content:"";display:inline-block;width:10px;height:10px;border:1.5px solid var(--mute);border-radius:50%;margin-right:12px;vertical-align:-1px}
+.attrs{display:grid;gap:16px}
+@media (min-width:640px){.attrs{grid-template-columns:300px 1fr;align-items:center}}
+.radar{width:100%;max-width:340px;margin:0 auto;display:block}
+.radar text{font:500 13px var(--f);fill:var(--mute)}
+.radar .rv{fill:var(--text);font-weight:700}
+.radar .rg{fill:none;stroke:var(--line2)}
+.radar .r50{stroke:#3B5A76;stroke-dasharray:3 4}
+.radar .rb{fill:none;stroke:var(--cold2);stroke-width:1.6;stroke-dasharray:4 4}
+.radar .rn{fill:rgba(255,122,31,.22);stroke:var(--hot);stroke-width:2.2;stroke-linejoin:round}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{font-weight:500;color:var(--mute);font-size:13px}
+.tbl .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dpos{color:var(--good)}.dneg{color:var(--bad)}
+.hm{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;max-width:460px}
+.hc{display:block;aspect-ratio:1;border-radius:4px;background:var(--raise);position:relative}
+.hc.perfeito{background:var(--hot2)}.hc.cumprido{background:#C2641F}.hc.salvo{background:var(--cold)}
+.hc.falhou{background:transparent;box-shadow:inset 0 0 0 1.5px var(--bad)}
+.hc.falhou::after{content:"";position:absolute;inset:3px;background:linear-gradient(135deg,transparent 44%,var(--bad) 44% 56%,transparent 56%)}
+.hc.diagnostico{background:transparent;box-shadow:inset 0 0 0 1.5px var(--text)}
+.hc.fut{background:rgba(80,110,138,.15)}
+.hc.hoje{outline:2px solid var(--hot);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend .hc{width:13px}
+.ach{display:grid;grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.ach{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+.ach div{position:relative;padding:14px 0 14px 36px;border-bottom:1px solid var(--line)}
+.ach div::before{content:"";position:absolute;left:3px;top:19px;width:14px;height:14px;border-radius:50%;border:2px solid var(--edge)}
+.ach div.on::before{background:var(--hot2);border-color:var(--hot2);box-shadow:0 0 12px rgba(255,197,61,.55)}
+.ach b{display:block;font-size:16px;line-height:1.3;font-weight:600;color:var(--soft)}
+.ach div.on b{color:var(--text)}
+.ach span{display:block;margin-top:3px;font-size:14px;line-height:1.5;color:var(--mute)}
+.ach div.on span{color:var(--hot2);font-weight:500}
+.sync{font-size:13px;color:var(--mute);text-align:center}
+.mlist{list-style:none;padding:0;border-top:1px solid var(--line)}
+.mi{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.chk{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;padding:0}
+.chk i{width:30px;height:30px;border-radius:50%;border:2px solid var(--edge);display:grid;place-items:center;transition:background-color .2s,border-color .2s}
+.chk svg{opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
+.chk.auto i{border-style:dashed}
+.mi.done .chk i{background:var(--hot);border-color:var(--hot)}
+.mi.done .chk svg{opacity:1;transform:none}
+.mi.pop .chk i{animation:pop .42s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.mi h3{font-size:17px;font-weight:600;line-height:1.3;padding-top:10px}
+.mi.done h3{color:var(--soft)}
+.mi .d{margin-top:6px;color:var(--soft);font-size:15px;line-height:1.55}
+.mi.done .d{color:var(--mute)}
+.mi .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.mi .xp{font-weight:700;color:var(--hot2);font-size:14px}
+.mi details{margin-top:10px}
+.mi summary{display:inline-flex;align-items:center;gap:8px;min-height:32px;list-style:none;color:var(--cold2);font-size:14px;font-weight:500;cursor:pointer}
+.mi summary::-webkit-details-marker{display:none}
+.mi summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.mi details[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.mi details p{margin-top:8px;font-size:14px;color:var(--mute);line-height:1.6}
+.count{font-weight:600;font-size:22px;color:var(--hot2);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.mfoot{font-size:14px;line-height:1.55;color:var(--mute)}
+.tgrid{display:grid;gap:14px}
+@media (min-width:640px){.tgrid{grid-template-columns:1fr 1fr}}
+.tcard{padding:20px;border:1px solid var(--line);border-radius:var(--r3);background:var(--panel);display:grid;gap:14px;align-content:start}
+.tc-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tc-h h3{font-size:22px;margin-right:auto;letter-spacing:-.02em}
+.tc-s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tc-s b{display:block;font-size:28px;font-weight:500;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.spark{width:100%;height:auto;display:block}
+.spark .l{fill:none;stroke:var(--hot);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.spark .m{stroke:var(--edge);stroke-width:1;stroke-dasharray:3 5;opacity:.7}
+.spark circle{fill:var(--hot2)}
+.banner{padding:16px 18px;border:1px solid rgba(76,141,255,.38);border-radius:var(--r2);background:var(--cold-soft);line-height:1.55}
+.ph-list{list-style:none;padding:0}
+.ph-list>li{position:relative;display:grid;grid-template-columns:68px minmax(0,1fr);gap:30px;padding:0 0 34px}
+.ph-list>li:last-child{padding-bottom:6px}
+.ph-list>li::before{content:"";position:absolute;left:73px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--edge)}
+.ph-list>li::after{content:"";position:absolute;left:79px;top:24px;bottom:-4px;width:2px;background:var(--line2)}
+.ph-list>li:last-child::after{display:none}
+.ph-list>li.feito::before{background:var(--cold);border-color:var(--cold)}
+.ph-list>li.feito::after{background:var(--cold)}
+.ph-list>li.agora::before{background:var(--hot);border-color:var(--hot2);box-shadow:0 0 0 5px rgba(255,122,31,.22),0 0 18px rgba(255,122,31,.6)}
+.ph-list .mv{font-weight:600;font-size:15px;color:var(--cold2);padding-top:2px;font-variant-numeric:tabular-nums}
+.ph-list li.agora .mv{color:var(--hot2)}
+.ph-list li.feito h3{color:var(--soft)}
+.ph-list h3{font-size:22px;letter-spacing:-.02em}
+.ph-list p{margin-top:8px;color:var(--soft);font-size:15.5px;line-height:1.6}
+.ph-list p.mute{color:var(--mute)}
+.ph-list .now{color:var(--hot2)}
+.ph-list .ms{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.prose{display:grid;gap:14px;max-width:66ch}
+.prose p,.prose li{color:var(--soft);line-height:1.7;font-size:16.5px}
+.prose h2{font-size:24px;margin-top:32px;letter-spacing:-.02em}
+.prose ol{padding-left:22px;display:grid;gap:10px}
+.ev{padding:18px 0;border-bottom:1px solid var(--line)}
+.ev-h{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ev-h b{font-size:17px;font-weight:600}
+.ev p{margin-top:8px;font-size:15.5px}
+.bars{display:inline-flex;gap:4px;flex:none}
+.bars i{width:16px;height:6px;border-radius:3px;background:var(--line2)}
+.bars i.on{background:var(--hot)}
+.myth{padding:18px 0;border-bottom:1px solid var(--line)}
+.myth h3{font-size:17px;font-weight:600}
+.myth p{margin-top:8px;font-size:15.5px}
+.refs{font-size:14px;line-height:1.55;padding-left:22px;display:grid;gap:8px}
+.prose .refs li{color:var(--mute);font-size:14px;line-height:1.55}
+</style>
+<section data-view="painel" hidden><div class="wrap page" id="painel"></div></section>
+<section data-view="missoes" hidden><div class="wrap page" id="missoes"></div></section>
+<section data-view="lab" hidden><div class="wrap page" id="lab"></div></section>
+<section data-view="protocolo" hidden><div class="wrap page" id="protocolo"></div></section>
+<section data-view="ciencia" hidden><div class="wrap page">
+<header class="mhead"><h1>A ciência</h1><p class="lede">O que o Limiar faz, por que funciona e onde estão os limites. Nada aqui promete milagre. Cada afirmação tem fonte.</p></header>
+<div class="prose">
+<h2>A tese</h2>
+<p>Não existe botão de reset no cérebro. Existe plasticidade: ele se reorganiza em torno do que você repete. O reset do Limiar é funcional. Você remove os estímulos que treinam distração e, por duas semanas, para de reforçá-los.</p>
+<p>A reconstrução acontece em três camadas, nesta ordem:</p>
+<ol>
+<li><b>Substrato.</b> Sono regular, exercício aeróbico, luz da manhã e cafeína sob controle. Sem essa base, nenhuma técnica rende.</li>
+<li><b>Controle da atenção.</b> Tolerância ao tédio, tarefa única, treino atencional e blocos de foco com carga progressiva.</li>
+<li><b>Habilidade.</b> Prática deliberada e recuperação ativa. É aqui que acontece a melhora que você leva para a vida.</li>
+</ol>
+<h2>O que move a agulha</h2>
+<p class="small mute">Força da evidência, de uma a três barras.</p>
+<div>
+<div class="ev"><div class="ev-h"><b>Sono regular, 7 a 9 h</b><span class="bars" aria-label="Evidência forte"><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p>Consolida a memória do dia (Diekelmann e Born, 2010). Dormir 6 h por 14 dias derrubou o desempenho ao nível de 1 a 2 noites em claro, e as pessoas mal perceberam (Van Dongen et al., 2003).</p></div>
+<div class="ev"><div class="ev-h"><b>Exercício aeróbico</b><span class="bars" aria-label="Evidência forte"><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p>Em adultos de 55 a 80 anos, um ano de caminhada aumentou o hipocampo e melhorou a memória (Erickson et al., 2011). Uma sessão isolada dá um ganho pequeno nas funções executivas (Chang et al., 2012).</p></div>
+<div class="ev"><div class="ev-h"><b>Recuperação ativa e espaçamento</b><span class="bars" aria-label="Evidência forte"><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p>Testar a memória retém mais que reler (Roediger e Karpicke, 2006). Revisões espaçadas superam o estudo concentrado (Cepeda et al., 2006).</p></div>
+<div class="ev"><div class="ev-h"><b>Prática deliberada</b><span class="bars" aria-label="Evidência forte para a habilidade treinada"><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p>Esforço no limite da competência, com feedback (Ericsson et al., 1993). Explica parte das diferenças de desempenho, mais em jogos e música do que em profissões (Macnamara et al., 2014).</p></div>
+<div class="ev"><div class="ev-h"><b>Planos se-então</b><span class="bars" aria-label="Evidência moderada a forte"><i class="on"></i><i class="on"></i><i></i></span></div><p>Efeito médio a grande na execução de metas (Gollwitzer e Sheeran, 2006).</p></div>
+<div class="ev"><div class="ev-h"><b>Treino de atenção</b><span class="bars" aria-label="Evidência moderada"><i class="on"></i><i class="on"></i><i></i></span></div><p>Altera redes de controle atencional (Tang, Hölzel e Posner, 2015). Os efeitos são modestos e dependem de prática regular.</p></div>
+<div class="ev"><div class="ev-h"><b>Corte de estímulo e tarefa única</b><span class="bars" aria-label="Evidência moderada e mista"><i class="on"></i><i class="on"></i><i></i></span></div><p>Trocar de tarefa deixa resíduo de atenção (Leroy, 2009). A ligação entre multitarefa de mídia e distração tem resultados mistos (Ophir et al., 2009).</p></div>
+<div class="ev"><div class="ev-h"><b>Água fria</b><span class="bars" aria-label="Evidência fraca para cognição"><i class="on"></i><i></i><i></i></span></div><p>Reduziu faltas por doença (Buijze et al., 2016). Ganho cognitivo direto não foi demonstrado. Aqui ela serve para treinar ação apesar do impulso de fugir.</p></div>
+<div class="ev"><div class="ev-h"><b>Jogos de treino cerebral</b><span class="bars" aria-label="Evidência fraca para transferência"><i class="on"></i><i></i><i></i></span></div><p>Melhoram o jogo treinado e pouco além dele (Simons et al., 2016; Melby-Lervåg et al., 2016). Por isso, no Limiar, os testes medem e o treino acontece na vida real.</p></div>
+</div>
+<h2>Mitos que mantêm você na média</h2>
+<div>
+<div class="myth"><h3>Detox de dopamina zera a dopamina.</h3><p>Ninguém esvazia a dopamina num fim de semana. O efeito real é comportamental: quando o gatilho para de pagar recompensa, a associação enfraquece. O nome é ruim, a prática funciona.</p></div>
+<div class="myth"><h3>Jogo de cérebro deixa mais inteligente.</h3><p>Deixa você melhor no jogo. A transferência para inteligência geral é fraca (Melby-Lervåg et al., 2016).</p></div>
+<div class="myth"><h3>Eu funciono bem com 5 ou 6 horas.</h3><p>Em laboratório, quem dormiu 6 h por duas semanas teve o desempenho de quem passou 1 a 2 noites sem dormir, e se achava só um pouco cansado (Van Dongen et al., 2003).</p></div>
+<div class="myth"><h3>Multitarefa é uma habilidade.</h3><p>Cada troca deixa parte da atenção presa na tarefa anterior (Leroy, 2009). Quem alterna o tempo todo paga esse custo o dia inteiro.</p></div>
+<div class="myth"><h3>Hábito se forma em 21 dias.</h3><p>A mediana medida foi de 66 dias, com variação de 18 a 254 (Lally et al., 2010). Por isso o protocolo tem 90.</p></div>
+<div class="myth"><h3>Estimulante é atalho.</h3><p>Em pessoas saudáveis, o ganho cognitivo de estimulantes de prescrição é pequeno e inconsistente (Smith e Farah, 2011), e eles cobram no sono, que é a base de todo o resto.</p></div>
+</div>
+<h2>Como os testes pontuam</h2>
+<p><b>Reflexo.</b> Mediana do tempo de reação em 15 tentativas: 200 ms vale 100, 325 ms vale 50 e 450 ms vale 0. Cada lapso (acima de 500 ms) tira 4 pontos; cada falsa largada, 3.</p>
+<p><b>Sequência.</b> Maior sequência repetida sem erro. 5 blocos vale 50, e cada bloco a mais ou a menos move 15 pontos.</p>
+<p><b>Stroop.</b> 60% vêm da eficiência nas palavras incongruentes (tempo dividido pelo acerto) e 40% do custo de interferência.</p>
+<p><b>N-back.</b> Melhor bloco, combinando o nível e o saldo de acertos menos alarmes falsos. 2-back perfeito vale 60, 3-back perfeito vale 80 e 4-back perfeito vale 100.</p>
+<p>O índice neural é a média dos seis atributos, vezes 10. Os atributos de teste usam a média das 3 últimas medições, porque um resultado isolado é ruído. Parte da melhora nas primeiras sessões é efeito de prática: você aprende o teste. Por isso o reteste oficial é no dia 90, e a tendência vale mais que o pico.</p>
+<p>O potencial em mV é uma escala simbólica: índice 500 equivale ao repouso típico de −70 mV, e quanto maior o índice, mais perto do limiar de −55 mV fica seu repouso, sem nunca cruzá-lo sozinho. Quem dispara é o dia: o traçado só cruza o limiar quando as missões cumpridas entram na tolerância do seu modo. As faixas são aproximadas para adultos usando celular. Não é avaliação clínica.</p>
+<h2>Referências</h2>
+<ol class="refs">
+<li>Buijze, G. A. et al. (2016). The effect of cold showering on health and work: a randomized controlled trial. PLoS ONE.</li>
+<li>Cepeda, N. J. et al. (2006). Distributed practice in verbal recall tasks: a review and quantitative synthesis. Psychological Bulletin.</li>
+<li>Chang, Y. K. et al. (2012). The effects of acute exercise on cognitive performance: a meta-analysis. Brain Research.</li>
+<li>Corsi, P. M. (1972). Human memory and the medial temporal region of the brain. Tese, McGill University.</li>
+<li>Diekelmann, S. e Born, J. (2010). The memory function of sleep. Nature Reviews Neuroscience.</li>
+<li>Dinges, D. F. e Powell, J. W. (1985). Microcomputer analyses of performance on a portable, simple visual RT task during sustained operations. Behavior Research Methods, Instruments, &amp; Computers.</li>
+<li>Drake, C. et al. (2013). Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed. Journal of Clinical Sleep Medicine.</li>
+<li>Ericsson, K. A., Krampe, R. T. e Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. Psychological Review.</li>
+<li>Erickson, K. I. et al. (2011). Exercise training increases size of hippocampus and improves memory. PNAS.</li>
+<li>Gollwitzer, P. M. e Sheeran, P. (2006). Implementation intentions and goal achievement: a meta-analysis of effects and processes. Advances in Experimental Social Psychology.</li>
+<li>Kahneman, D. e Tversky, A. (1979). Prospect theory: an analysis of decision under risk. Econometrica.</li>
+<li>Kirchner, W. K. (1958). Age differences in short-term retention of rapidly changing information. Journal of Experimental Psychology.</li>
+<li>Lally, P. et al. (2010). How are habits formed: modelling habit formation in the real world. European Journal of Social Psychology.</li>
+<li>Leroy, S. (2009). Why is it so hard to do my work? The challenge of attention residue when switching between work tasks. Organizational Behavior and Human Decision Processes.</li>
+<li>Macnamara, B. N., Hambrick, D. Z. e Oswald, F. L. (2014). Deliberate practice and performance in music, games, sports, education, and professions: a meta-analysis. Psychological Science.</li>
+<li>Melby-Lervåg, M., Redick, T. S. e Hulme, C. (2016). Working memory training does not improve performance on measures of intelligence or other measures of far transfer. Perspectives on Psychological Science.</li>
+<li>Ophir, E., Nass, C. e Wagner, A. D. (2009). Cognitive control in media multitaskers. PNAS.</li>
+<li>Roediger, H. L. e Karpicke, J. D. (2006). Test-enhanced learning: taking memory tests improves long-term retention. Psychological Science.</li>
+<li>Schultz, W., Dayan, P. e Montague, P. R. (1997). A neural substrate of prediction and reward. Science.</li>
+<li>Simons, D. J. et al. (2016). Do brain-training programs work? Psychological Science in the Public Interest.</li>
+<li>Smith, M. E. e Farah, M. J. (2011). Are prescription stimulants smart pills? Psychological Bulletin.</li>
+<li>Stroop, J. R. (1935). Studies of interference in serial verbal reactions. Journal of Experimental Psychology.</li>
+<li>Tang, Y.-Y., Hölzel, B. K. e Posner, M. I. (2015). The neuroscience of mindfulness meditation. Nature Reviews Neuroscience.</li>
+<li>Van Dongen, H. P. A. et al. (2003). The cumulative cost of additional wakefulness. Sleep.</li>
+<li>Wilson, T. D. et al. (2014). Just think: the challenges of the disengaged mind. Science.</li>
+</ol>
+<p class="small mute">O Limiar não trata nenhuma condição de saúde. Insônia, TDAH, depressão ou ansiedade persistentes pedem avaliação profissional. Água fria e esforço máximo: se você tem problema cardíaco, fale com seu médico antes.</p>
+</div></div></section>
+</main>
+
+<style>
+.runner{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.runner-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.runner-bar h2{font-size:19px}
+.runner-stage{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:20px 16px calc(24px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.runner-stage>*{margin-top:auto;margin-bottom:auto}
+.cd{font-size:132px;font-weight:500;color:var(--hot);line-height:1;letter-spacing:-.04em}
+.rintro{width:100%;max-width:520px;display:grid;gap:16px}
+.rintro h2{font-size:44px;letter-spacing:-.03em}
+.rintro p{color:var(--soft)}
+.how{padding-left:22px;display:grid;gap:8px;color:var(--soft);line-height:1.55}
+.rt{width:100%;max-width:520px;display:grid;gap:14px}
+.rt-pad{height:min(56vh,420px);width:100%;border-radius:26px;border:1px solid var(--edge);background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;touch-action:manipulation;color:var(--text)}
+.rt-pad.go{background:var(--hot);border-color:var(--hot);color:var(--hot-ink)}
+.rt-pad.bad{background:#2a1622;border-color:var(--bad)}
+.rt-pad.slow{border-color:var(--hot2)}
+.rt-pad.hit{border-color:var(--good)}
+.rt-big{font-size:72px;font-weight:500;line-height:1;min-height:72px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.rt-sub{font-size:17px;font-weight:600}
+.rt-meta,.cs-info,.st-meta,.nb-meta{font-size:14.5px;color:var(--mute);text-align:center}
+.cs{display:grid;gap:16px;justify-items:center}
+.cs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(90vw,52vh,420px);aspect-ratio:1}
+.cs-cell{border-radius:14px;border:1px solid var(--line2);background:var(--panel);padding:0;touch-action:manipulation}
+.cs-cell:disabled{cursor:default;color:inherit}
+.cs-grid.live .cs-cell{border-color:var(--edge)}
+.cs-cell.lit{background:var(--cold2);border-color:var(--cold2);box-shadow:0 0 30px rgba(143,211,255,.55)}
+.cs-cell.tap{background:var(--hot);border-color:var(--hot)}
+.cs-grid.ok .cs-cell{border-color:var(--good)}
+.cs-grid.bad .cs-cell{border-color:var(--bad)}
+.cs-msg{font-weight:600;font-size:18px;min-height:1.5em}
+.st{display:grid;gap:18px;justify-items:center;width:100%}
+.st-word{font-size:clamp(44px,13vw,76px);font-weight:600;letter-spacing:.02em;min-height:1.4em;display:grid;place-items:center}
+.st-word.fix{color:var(--mute)}
+.st-word.err{opacity:.35}
+.st-keys{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:min(92vw,440px)}
+.st-key{height:76px;border-radius:var(--r2);border:1px solid var(--edge);background:var(--panel);display:flex;align-items:center;gap:12px;padding:0 16px;touch-action:manipulation}
+.st-key i{width:30px;height:30px;border-radius:50%;background:var(--c);flex:none}
+.st-key span{font-size:14px;color:var(--soft)}
+.nb{display:grid;gap:16px;justify-items:center;width:100%}
+.nb-letter{font-size:124px;font-weight:500;height:150px;line-height:150px;text-align:center}
+.nb-btn{width:min(92vw,420px);height:88px;border-radius:16px;background:var(--raise);border:1px solid var(--edge);font-size:22px;font-weight:600;touch-action:manipulation}
+.nb-btn.ok{background:#123a2c;border-color:var(--good)}
+.nb-btn.bad{background:#3a1423;border-color:var(--bad)}
+.nb-btn.next{background:var(--hot);border-color:var(--hot);color:var(--hot-ink)}
+.res{width:100%;max-width:480px;display:grid;gap:14px}
+.res-score{font-size:96px;font-weight:500;line-height:1;color:var(--hot2);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.res-score small{font-size:22px;color:var(--mute);font-weight:500;margin-left:6px;letter-spacing:0}
+.res-band{font-size:19px;font-weight:600}
+.res-m{border-top:1px solid var(--line)}
+.res-m div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res-m dt{color:var(--mute)}.res-m dd{margin:0;font-weight:600;text-align:right}
+.res-xp{font-weight:700;color:var(--hot2)}
+.res-ach{font-weight:600;color:var(--good)}
+.res .row{display:flex;gap:12px;margin-top:6px}.res .row .btn{flex:1}
+</style>
+<div class="runner" id="runner" hidden role="dialog" aria-modal="true" aria-labelledby="runner-t">
+<div class="runner-bar"><h2 id="runner-t">Teste</h2><button class="btn sm" type="button" id="runner-x">Sair</button></div>
+<div class="runner-stage" id="runner-stage"></div>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(2,7,12,.74)}
+.sheet-p{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));display:grid;gap:14px;animation:up .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:640px){.sheet{align-items:center}.sheet-p{border-radius:24px}}
+.sheet-p h2{font-size:26px;letter-spacing:-.025em}
+.sheet-p h3{font-size:18px;margin-top:10px}
+.sheet-p p{color:var(--soft)}
+.sheet-x{justify-self:end}
+.toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:70;display:grid;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{padding:14px 16px;border-radius:var(--r2);background:var(--raise);border:1px solid var(--line2);font-size:14.5px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.5);transition:opacity .3s,transform .3s}
+.toast.hot{border-color:rgba(255,122,31,.6)}.toast.bad{border-color:rgba(255,92,119,.6)}
+.toast.out{opacity:0;transform:translateY(6px)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(8,18,28,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav ul{list-style:none;margin:0 auto;padding:0 6px;max-width:760px;display:flex}
+.nav li{flex:1}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:68px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600}
+.nav a[aria-current="page"]{color:var(--hot2)}
+.nav svg{box-sizing:content-box;width:24px;height:24px;padding:4px 16px;border-radius:999px;transition:background-color .2s}
+.nav a[aria-current="page"] svg{background:var(--hot-soft)}
+</style>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Painel"><div class="sheet-p" id="sheet-body"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<nav class="nav" aria-label="Navegação principal"><ul>
+<li data-guest><a href="#inicio" data-nav="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/></svg>Início</a></li>
+<li data-need hidden><a href="#painel" data-nav="painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h5l2-4 3 9 3-14 2 9h5"/></svg>Painel</a></li>
+<li data-need hidden><a href="#missoes" data-nav="missoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6.5h9M11 12.5h9M11 18.5h9"/></svg>Missões</a></li>
+<li data-need hidden><a href="#lab" data-nav="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 15h9"/></svg>Lab</a></li>
+<li><a href="#protocolo" data-nav="protocolo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h7a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h7"/></svg>Protocolo</a></li>
+<li><a href="#ciencia" data-nav="ciencia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg>Ciência</a></li>
+</ul></nav>
+
+<script>
+(() => {
+'use strict';
+/* ---------- utilidades ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
+const pad2 = n => String(n).padStart(2, '0');
+const SHIFT = 4; /* o dia vira às 4h */
+const dstr = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+const parseD = s => { const p = String(s).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return dstr(d); };
+const diffDays = (a, b) => Math.round((parseD(b) - parseD(a)) / 864e5);
+const today = () => dstr(new Date(Date.now() - SHIFT * 3600e3));
+const fmt = n => Math.round(n).toLocaleString('pt-BR');
+const sgn = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
+const mvTxt = v => (v <= -0.5 ? '−' : v >= 0.5 ? '+' : '') + Math.abs(Math.round(v));
+const clone = o => JSON.parse(JSON.stringify(o));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN;
+const median = a => { if (!a.length) return NaN; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = n => Math.floor(Math.random() * n);
+const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+const plural = (n, a, b) => n === 1 ? a : b;
+
+/* ---------- missões ---------- */
+const M = {
+  t_reflexo:   {t:'Teste de Reflexo', d:'Tempo de reação. Cerca de 1 minuto.', auto:'reflexo', xp:0, attr:'Velocidade', why:'A primeira medição de cada teste vira sua linha de base. Tudo depois é comparado com ela.'},
+  t_sequencia: {t:'Teste de Sequência', d:'Memória espacial. Cerca de 2 minutos.', auto:'sequencia', xp:0, attr:'Memória', why:'A primeira medição de cada teste vira sua linha de base. Tudo depois é comparado com ela.'},
+  t_stroop:    {t:'Teste de Stroop', d:'Controle de interferência. Cerca de 1 minuto.', auto:'stroop', xp:0, attr:'Controle', why:'A primeira medição de cada teste vira sua linha de base. Tudo depois é comparado com ela.'},
+  t_nback:     {t:'Teste N-back', d:'Memória de trabalho. Cerca de 2 minutos.', auto:'nback', xp:0, attr:'Foco', why:'A primeira medição de cada teste vira sua linha de base. Tudo depois é comparado com ela.'},
+  ancora:  {t:'Âncora solar', d:'Acorde às {wake}, com até 30 min de margem, inclusive no fim de semana. Pegue 10 min de luz natural na primeira hora.', why:'Horário fixo de acordar e luz da manhã sincronizam o relógio central do cérebro. É no sono regular que a memória do dia se consolida (Diekelmann e Born, 2010).', xp:20, kind:'sub', attr:'Substrato'},
+  quarto:  {t:'Quarto sem celular', d:'Na noite passada, o celular dormiu fora do quarto. Use um despertador comum.', why:'Tira o último estímulo da noite e o primeiro da manhã. Sem o aparelho ao alcance, o reflexo de pegá-lo não tem onde acontecer.', xp:15, kind:'sub', attr:'Substrato'},
+  motor:   {t:'Motor aeróbico', d:'30 min de aeróbico em zona 2: dá para falar, não para cantar. Caminhada rápida, bike ou corrida leve.', why:'Em adultos de 55 a 80 anos, um ano de caminhada aeróbica aumentou o hipocampo em cerca de 2% e melhorou a memória (Erickson et al., 2011).', xp:30, kind:'sub', attr:'Substrato'},
+  cafeina: {t:'Corte da cafeína', d:'Nada de café, energético ou pré-treino depois das 14h.', why:'Uma dose alta de cafeína tomada 6 h antes de deitar ainda roubou mais de 1 h de sono (Drake et al., 2013).', xp:10, kind:'sub', attr:'Substrato'},
+  jejum:   {t:'Jejum de estímulo', d:'Zero vídeo curto e zero feed infinito. Postar e criar pode; rolar, não. Deixe a tela em escala de cinza.', why:'Feed paga recompensa imprevisível, e é a recompensa imprevisível que mais mobiliza os neurônios de dopamina (Schultz et al., 1997). Quando o gatilho para de pagar, a associação enfraquece.', xp:40, kind:'res', attr:'Controle'},
+  dieta:   {t:'Dieta digital', d:'Redes sociais só numa janela fixa de 20 min, depois das 18h. Fora dela, apps fechados e notificações desligadas.', why:'Depois do reset, o estímulo volta com regra. Consumo agendado é decisão; consumo a qualquer hora é reflexo.', xp:25, kind:'res', attr:'Controle'},
+  tedio:   {t:'Tédio deliberado', d:'10 min sentado sem nada: sem celular, música, leitura ou conversa. Inicie o cronômetro e deixe o aparelho longe.', why:'Num estudo, 67% dos homens e 25% das mulheres preferiram se dar choques a ficar 15 min sozinhos com os próprios pensamentos (Wilson et al., 2014). Quem não tolera o tédio não sustenta o foco.', xp:30, kind:'res', attr:'Resiliência', timer:10},
+  foco25:  {t:'Bloco de foco de 25 min', d:'Uma tarefa só, celular em outro cômodo, nenhuma aba extra.', why:'Cada troca de tarefa deixa parte da atenção presa na anterior, o chamado resíduo de atenção (Leroy, 2009). Um bloco de tarefa única elimina as trocas.', xp:30, attr:'Foco', timer:25},
+  registro:{t:'Registro noturno', d:'Três linhas: o que fiz, onde falhei, o que muda amanhã. Feche com um plano no formato "se [situação], então [ação]".', why:'Planos no formato se-então aumentam a execução de metas, com efeito médio a grande (Gollwitzer e Sheeran, 2006).', xp:15, kind:'res', attr:'Resiliência'},
+  atencao: {t:'Treino de atenção', d:'10 min de atenção na respiração. A cada distração, perceba e volte. Cada volta é uma repetição.', why:'Treinar atenção altera redes de controle atencional, como o córtex cingulado anterior (Tang, Hölzel e Posner, 2015).', xp:25, kind:'res', attr:'Foco', timer:10},
+  foco45:  {t:'Bloco de foco de 45 min', d:'Uma tarefa difícil, sem interrupção. Se a vontade de checar algo aparecer, anote num papel e continue.', why:'Carga progressiva: 25, depois 45, depois 90 minutos. Anotar o impulso em vez de obedecer treina adiar a recompensa.', xp:40, attr:'Foco', timer:45},
+  recuperacao:{t:'Recuperação ativa', d:'Estude algo por 20 min. Feche o material e escreva tudo o que lembra. Só então confira o que faltou.', why:'Testar a memória fixa mais do que reler o mesmo conteúdo (Roediger e Karpicke, 2006). Espaçar as revisões multiplica o efeito (Cepeda et al., 2006).', xp:30, attr:'Memória'},
+  calibracao:{t:'Calibração', d:'Faça 1 teste no Laboratório. Marca sozinho quando o teste termina.', why:'Um teste isolado é ruído. A média de várias medições mostra a tendência real.', xp:20, auto:'any', attr:'Índice'},
+  foco90:  {t:'Bloco de foco de 90 min', d:'A tarefa que mais importa, 90 min sem parar. Celular desligado em outro cômodo.', why:'É o topo da carga progressiva. Blocos longos dão tempo de entrar e ficar na parte difícil da tarefa, que é onde a habilidade cresce.', xp:60, attr:'Foco', timer:90},
+  pratica: {t:'Prática deliberada', d:'45 min de {skill} no limite da sua competência: escolha o ponto fraco, tente, receba feedback, corrija. Repetir o que você já domina não conta.', why:'Prática deliberada é esforço no limite, com feedback imediato (Ericsson et al., 1993). Ela explica parte da diferença entre as pessoas; o resto você não controla (Macnamara et al., 2014).', xp:50, attr:'Memória'},
+  desconforto:{t:'Desconforto voluntário', d:'Termine o banho com 30 a 60 s de água fria, ou faça 6 tiros curtos de esforço máximo. Decida antes e não negocie.', why:'Num estudo com 3.018 pessoas, terminar o banho com água fria reduziu em 29% as faltas por doença (Buijze et al., 2016). O ganho que interessa aqui é agir apesar do impulso de fugir. Se você tem problema cardíaco, fale com seu médico antes.', xp:25, kind:'res', attr:'Resiliência'},
+  ensinar: {t:'Ensinar', d:'Explique em 5 min, como para um iniciante, algo que você aprendeu nesta semana. Grave ou escreva. Onde você travar é onde não entendeu.', why:'Explicar obriga a recuperar e reorganizar a informação, a mesma lógica da recuperação ativa, e expõe as lacunas.', xp:30, attr:'Memória'},
+  reteste: {t:'Reteste final', d:'Refaça os 4 testes hoje. É a comparação oficial com o dia 0.', why:'Só a mesma medição, nas mesmas condições, separa melhora real de impressão.', xp:100, auto:'all', attr:'Índice'}
+};
+const CORE = ['ancora','quarto','motor','cafeina'];
+const PHASES = [
+  {n:0, name:'Diagnóstico', ap:'Repouso', mv:-70, from:0, to:0, list:['t_reflexo','t_sequencia','t_stroop','t_nback'],
+   text:'Medir antes de mexer. Quatro testes definem sua linha de base em velocidade, memória, controle e foco. O questionário define substrato e resiliência.', mech:'Sem linha de base, qualquer melhora é impressão.'},
+  {n:1, name:'Reset', ap:'Período refratário', mv:-80, from:1, to:14, list:CORE.concat(['jejum','tedio','foco25','registro']),
+   text:'Logo depois de disparar, o neurônio passa por um período em que nenhum estímulo o faz disparar de novo. Aqui você entra nesse estado de propósito: corta vídeo curto e feed, ancora o sono e aprende a tolerar o tédio.', mech:'Mecanismo: extinção. Um gatilho que para de pagar recompensa perde força. Sono regular estabiliza o relógio circadiano.'},
+  {n:2, name:'Fundação', ap:'Despolarização', mv:-55, from:15, to:42, list:CORE.concat(['dieta','atencao','foco45','recuperacao','calibracao','registro']),
+   text:'Com o ruído baixo, você reconstrói a base: aeróbico diário, treino de atenção, blocos de foco de 45 min e estudo com recuperação ativa.', mech:'Mecanismo: exercício aeróbico sustenta a plasticidade do hipocampo; testar a memória fixa mais do que reler.'},
+  {n:3, name:'Forja', ap:'Disparo', mv:0, from:43, to:76, list:CORE.concat(['dieta','foco90','pratica','desconforto','calibracao','registro']),
+   text:'Carga máxima: blocos de 90 min, prática deliberada na sua habilidade-alvo e desconforto voluntário.', mech:'Mecanismo: habilidade cresce no limite da competência, com feedback imediato. O desconforto treina agir apesar do impulso de fugir.'},
+  {n:4, name:'Ápice', ap:'Pico', mv:40, from:77, to:90, list:CORE.concat(['dieta','foco90','pratica','ensinar','calibracao','registro']),
+   text:'Ensinar o que aprendeu, consolidar e refazer os 4 testes no dia 90. O resultado compara você com você no dia 0.', mech:'Mecanismo: explicar força a recuperação e expõe lacunas. O reteste separa melhora real de impressão.'},
+  {n:5, name:'Manutenção', ap:'Novo repouso', mv:-70, from:91, to:Infinity, list:CORE.concat(['dieta','foco90','pratica','ensinar','calibracao','registro']),
+   text:'Depois do dia 90, as missões do Ápice continuam. O protocolo vira rotina.', mech:'Hábitos levaram em média 66 dias para ficar automáticos (Lally et al., 2010). Manter custa menos que construir.'}
+];
+const phaseOf = dn => PHASES.find(p => dn >= p.from && dn <= p.to) || PHASES[0];
+const missionsFor = dn => { const l = phaseOf(dn).list.slice(); return dn === 90 ? l.map(id => id === 'calibracao' ? 'reteste' : id) : l; };
+
+/* ---------- testes, atributos, questionário ---------- */
+const TESTS = ['reflexo','sequencia','stroop','nback'];
+const TINFO = {
+  reflexo:  {name:'Reflexo', attr:'Velocidade', dur:'1 min', what:'Tempo de reação simples e lapsos de vigilância.', origin:'Versão curta do teste de vigilância psicomotora (PVT), usado em pesquisa de sono (Dinges e Powell, 1985).', how:['Toque no painel assim que ele acender.','Não antecipe: tocar antes do sinal conta como falsa largada.','São 15 tentativas.']},
+  sequencia:{name:'Sequência', attr:'Memória', dur:'2 min', what:'Memória de trabalho visuoespacial.', origin:'Adaptado dos blocos de Corsi (1972).', how:['Observe os blocos que acendem.','Toque nos mesmos blocos, na mesma ordem.','A sequência cresce até você errar duas vezes no mesmo tamanho.']},
+  stroop:   {name:'Stroop', attr:'Controle', dur:'1 min', what:'Controle de interferência: frear a leitura automática.', origin:'Efeito descrito por Stroop (1935).', how:['Toque na cor da tinta da palavra e ignore o que está escrito.','Exemplo: AZUL pintado de vermelho, toque em vermelho.','Rápido e sem errar. No teclado, use as teclas 1 a 4.']},
+  nback:    {name:'N-back', attr:'Foco', dur:'2 min', what:'Atualização da memória de trabalho e atenção sustentada.', origin:'Tarefa de Kirchner (1958), muito usada em neuroimagem da memória de trabalho.', how:['Letras aparecem uma de cada vez.','Toque em Igual quando a letra for a mesma de N posições atrás.','No 2-back, na sequência C, H, C, toque no segundo C.','São 3 blocos. O nível sobe ou desce conforme seu desempenho.']}
+};
+const ATTRS = [
+  {id:'velocidade', name:'Velocidade', test:'reflexo', src:'Reflexo'},
+  {id:'memoria', name:'Memória', test:'sequencia', src:'Sequência'},
+  {id:'controle', name:'Controle', test:'stroop', src:'Stroop'},
+  {id:'foco', name:'Foco', test:'nback', src:'N-back'},
+  {id:'substrato', name:'Substrato', src:'Sono, exercício, cafeína'},
+  {id:'resiliencia', name:'Resiliência', src:'Tédio, registro, sequência'}
+];
+const QUIZ = [
+  {k:'sono', g:'sub', t:'Quantas horas você dorme por noite, em média?', o:[['Menos de 5',0],['5 a 6',25],['6 a 7',55],['7 a 8',90],['Mais de 8',100]]},
+  {k:'tela', g:'sub', t:'Quanto tempo de tela por lazer, por dia, fora trabalho e estudo?', o:[['Menos de 1 h',100],['1 a 2 h',80],['2 a 4 h',50],['4 a 6 h',25],['Mais de 6 h',5]]},
+  {k:'exercicio', g:'sub', t:'Quantas vezes por semana você faz 30 min ou mais de aeróbico?', o:[['Nenhuma',10],['1 ou 2',45],['3 ou 4',80],['5 ou mais',100]]},
+  {k:'quarto', g:'sub', t:'Onde o celular dorme?', o:[['Na cama ou ao alcance da mão',10],['No quarto, longe da cama',50],['Fora do quarto',100]]},
+  {k:'cafe', g:'sub', t:'Você toma cafeína depois das 14h?', o:[['Quase todo dia',20],['Às vezes',60],['Nunca',100]]},
+  {k:'checar', g:'res', t:'Quanto tempo você trabalha ou estuda sem checar o celular?', o:[['Menos de 5 min',5],['5 a 15 min',25],['15 a 30 min',50],['30 a 60 min',80],['Mais de 1 h',100]]},
+  {k:'dificil', g:'res', t:'Quando algo fica difícil ou chato, você...', o:[['Larga quase sempre',15],['Larga às vezes',50],['Termina quase sempre',90]]},
+  {k:'automatico', g:'res', t:'Com que frequência você abre um app sem perceber que abriu?', o:[['Várias vezes por hora',10],['Algumas vezes por dia',50],['Raramente',95]]}
+];
+const RANKS = [[30,'Ápice'],[25,'Vanguarda'],[20,'Elite'],[15,'Especialista'],[10,'Operador'],[5,'Iniciado'],[1,'Recruta']];
+const RES_LABEL = {perfeito:'Perfeito', cumprido:'Cumprido', salvo:'Salvo por token', falhou:'Falhou', diagnostico:'Diagnóstico'};
+const RES_CHIP = {perfeito:'hot', cumprido:'hot', salvo:'cold', falhou:'bad', diagnostico:''};
+
+/* ---------- estado e armazenamento ---------- */
+let S = {v:1, profile:null, days:{}, tests:[]};
+let settled = false, dirty = false, current = 'inicio', syncState = 'local';
+const openWhy = new Set();
+let popId = null, sweepNext = true;
+function sweepTrace() {
+  if (!sweepNext || !settled) return;
+  sweepNext = false;
+  try {
+    const w = $('#painel .pot .wave');
+    if (w && w.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) w.animate([{strokeDashoffset: 1}, {strokeDashoffset: 0}], {duration: 1500, easing: 'cubic-bezier(.6,0,.2,1)'});
+  } catch (e) {}
+}
+const P = () => S.profile;
+function normalize(o) {
+  o = o && typeof o === 'object' ? o : {};
+  const out = {v:1, profile:o.profile || null, days:(o.days && typeof o.days === 'object') ? o.days : {}, tests:Array.isArray(o.tests) ? o.tests.filter(t => t && t.type && t.date) : []};
+  const p = out.profile;
+  if (p) {
+    ['xp','streak','bestStreak','tudoStreak','tokens','gained','lost','updatedAt','subBase','resBase'].forEach(k => { p[k] = +p[k] || 0; });
+    p.ach = p.ach || {}; p.mode = p.mode === 'padrao' ? 'padrao' : 'tudo';
+    p.wake = p.wake || '06:30'; p.skill = p.skill || 'sua habilidade'; p.name = p.name || 'Você';
+    if (!p.start) p.start = today();
+    if (!p.closedThrough) p.closedThrough = addDays(p.start, -1);
+    p.timer = p.timer && p.timer.mid ? p.timer : null;
+  }
+  Object.keys(out.days).forEach(d => { const r = out.days[d]; if (!r || typeof r !== 'object') delete out.days[d]; else { r.date = d; r.done = r.done || {}; } });
+  out.tests.sort((a, b) => a.ts - b.ts);
+  return out;
+}
+const SYNC_TXT = {local:'Progresso salvo só neste navegador.', conectando:'Conectando à sua conta…', nuvem:'Progresso salvo na sua conta Claude.', erro:'Falha ao salvar na conta. Seus dados continuam neste navegador.', pausado:'Sincronização pausada nesta sessão. Recarregue a página para sincronizar.'};
+function setSync(s) { syncState = s; ['#sync-line','#s-sync'].forEach(q => { const el = $(q); if (el) el.textContent = SYNC_TXT[s]; }); }
+const LS = 'limiar.v1';
+const Store = {
+  db:null, uid:null, q:new Map(), busy:new Set(),
+  local() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} },
+  read() { try { const j = localStorage.getItem(LS); return j ? JSON.parse(j) : null; } catch (e) { return null; } },
+  wipe() { try { localStorage.removeItem(LS); } catch (e) {} },
+  base() { return 'data/users/' + this.uid; },
+  put(path, data) { if (!this.db) return; this.q.set(path, data == null ? null : clone(data)); this.flush(path); },
+  async flush(path) {
+    if (this.busy.has(path) || !this.q.has(path)) return;
+    const data = this.q.get(path); this.q.delete(path); this.busy.add(path);
+    try { const ref = this.db.doc(path); if (data === null) await ref.delete(); else await ref.set(data); if (syncState !== 'nuvem') setSync('nuvem'); }
+    catch (e) { setSync('erro'); }
+    finally { this.busy.delete(path); if (this.q.has(path)) this.flush(path); }
+  }
+};
+function saveProfile() { if (!P()) return; Store.local(); Store.put(Store.base() + '/profile', P()); }
+function saveDay(d) { Store.local(); if (S.days[d]) Store.put(Store.base() + '/lists/days/' + d, S.days[d]); }
+function saveTest(t) { Store.local(); Store.put(Store.base() + '/lists/tests/' + t.id, t); }
+function uploadAll() { saveProfile(); Object.keys(S.days).forEach(saveDay); S.tests.forEach(saveTest); }
+function touch() { if (P()) P().updatedAt = Date.now(); }
+function ready() { if (!settled) { toast('Sincronizando seus dados. Tente de novo em instantes.'); return false; } dirty = true; return true; }
+
+/* ---------- regras ---------- */
+const dayNum = d => Math.max(0, diffDays(P().start, d));
+const dayRec = d => S.days[d] || (S.days[d] = {date:d, done:{}, closed:false});
+const byType = ty => S.tests.filter(t => t.type === ty);
+function isDone(d, id) {
+  const m = M[id];
+  if (m.auto) {
+    const types = new Set(S.tests.filter(t => t.date === d).map(t => t.type));
+    if (m.auto === 'any') return types.size > 0;
+    if (m.auto === 'all') return TESTS.every(t => types.has(t));
+    return types.has(m.auto);
+  }
+  const r = S.days[d]; return !!(r && r.done && r.done[id]);
+}
+const levelOf = xp => Math.floor(Math.sqrt(xp / 30)) + 1;
+const xpFor = L => 30 * (L - 1) * (L - 1);
+const rankOf = L => RANKS.find(r => L >= r[0])[1];
+function addXp(n, quiet) {
+  const p = P(), before = levelOf(p.xp), nx = Math.max(0, Math.round(p.xp + n)), delta = nx - p.xp;
+  p.xp = nx; if (delta > 0) p.gained += delta; else p.lost -= delta;
+  const after = levelOf(nx);
+  if (!quiet && after > before) toast(`Nível ${after}: ${rankOf(after)}`, 'hot');
+  if (!quiet && after < before) toast(`Você caiu para o nível ${after}`, 'bad');
+  return delta;
+}
+function processDays() {
+  const p = P(); if (!p) return null;
+  const last = addDays(today(), -1);
+  if (diffDays(p.closedThrough, last) <= 0) return null;
+  const rep = {days:[], xp:0};
+  let d = addDays(p.closedThrough, 1), guard = 0;
+  while (diffDays(d, last) >= 0 && guard++ < 1000) {
+    const dn = dayNum(d), r = dayRec(d);
+    if (!r.closed && diffDays(p.start, d) >= 0) {
+      if (dn === 0) { r.closed = true; r.result = 'diagnostico'; }
+      else {
+        const list = missionsFor(dn), missedIds = list.filter(id => !isDone(d, id)), missed = missedIds.length, tol = p.mode === 'tudo' ? 1 : 3;
+        let delta = 0;
+        if (!missed) { delta += addXp(50, true); r.result = 'perfeito'; }
+        if (p.mode === 'tudo' && missed) delta += addXp(-missedIds.reduce((s, id) => s + 2 * M[id].xp, 0), true);
+        if (missed <= tol) {
+          p.streak++; if (missed) r.result = 'cumprido';
+          p.tudoStreak = p.mode === 'tudo' ? p.tudoStreak + 1 : 0;
+          if (p.streak % 7 === 0 && p.tokens < 3) { p.tokens++; r.token = true; }
+        } else if (p.tokens > 0) { p.tokens--; r.result = 'salvo'; }
+        else { r.result = 'falhou'; p.streak = 0; p.tudoStreak = 0; }
+        p.bestStreak = Math.max(p.bestStreak, p.streak);
+        Object.assign(r, {closed:true, missed, total:list.length, xp:delta});
+        rep.days.push({d, dn, result:r.result, missed, total:list.length, xp:delta, token:!!r.token});
+        rep.xp += delta;
+      }
+      saveDay(d);
+    }
+    p.closedThrough = d;
+    d = addDays(d, 1);
+  }
+  checkAch(true); saveProfile();
+  return rep.days.length ? rep : null;
+}
+function behav(kind) {
+  const p = P(), out = [];
+  for (let i = 1; i <= 7; i++) {
+    const d = addDays(today(), -i), dn = diffDays(p.start, d);
+    if (dn < 1) break;
+    const r = S.days[d]; if (!r || !r.closed) continue;
+    const l = missionsFor(dn).filter(id => M[id].kind === kind); if (!l.length) continue;
+    out.push(l.filter(id => isDone(d, id)).length / l.length);
+  }
+  return out;
+}
+function attrVal(id, which) {
+  const a = ATTRS.find(x => x.id === id), p = P();
+  if (a.test) { const l = byType(a.test); if (!l.length) return null; return which === 'base' ? l[0].score : mean(l.slice(-3).map(t => t.score)); }
+  const base = id === 'substrato' ? p.subBase : p.resBase;
+  if (which === 'base') return base;
+  const c = behav(id === 'substrato' ? 'sub' : 'res'), n = c.length, w = Math.max(0, 1 - n / 7);
+  let b = n ? mean(c) * 100 : base;
+  if (id === 'resiliencia' && n) b = 0.75 * b + 0.25 * Math.min(p.streak, 30) / 30 * 100;
+  return w * base + (1 - w) * b;
+}
+function indexOf(which) { const v = ATTRS.map(a => attrVal(a.id, which)); return v.some(x => x == null) ? null : Math.round(10 * mean(v)); }
+const toMv = ix => ix == null ? -70 : ix <= 500 ? -90 + 0.04 * ix : Math.min(-58, -70 + 0.024 * (ix - 500));
+const band = ix => ix == null ? 'Sem medição' : ix < 450 ? 'Abaixo da média' : ix < 600 ? 'Média' : ix < 750 ? 'Acima da média' : ix < 900 ? 'Alto desempenho' : 'Ápice';
+const bandCls = ix => ix == null ? '' : ix < 450 ? 'bad' : ix < 600 ? '' : 'hot';
+const scoreBand = s => s < 35 ? 'Abaixo da média' : s < 45 ? 'Um pouco abaixo da média' : s <= 55 ? 'Na média' : s <= 65 ? 'Acima da média' : s <= 80 ? 'Bem acima da média' : 'Excelente';
+const countDone = ids => Object.values(S.days).reduce((s, r) => s + ids.filter(id => r.done && r.done[id]).length, 0);
+function resetCompliance() {
+  const p = P(); let tot = 0, ok = 0;
+  for (let dn = 1; dn <= 14; dn++) { const d = addDays(p.start, dn), r = S.days[d]; if (!r || !r.closed) return 0; const l = missionsFor(dn); tot += l.length; ok += l.filter(id => isDone(d, id)).length; }
+  return tot ? ok / tot : 0;
+}
+const ACH = [
+  {id:'base', t:'Linha de base', d:'Complete os 4 testes do diagnóstico.', ok:() => TESTS.every(ty => byType(ty).length)},
+  {id:'semana', t:'Semana de ferro', d:'7 dias seguidos dentro da tolerância.', ok:() => P().bestStreak >= 7},
+  {id:'refratario', t:'Refratário', d:'Feche o Reset com 80% das missões cumpridas.', ok:() => resetCompliance() >= 0.8},
+  {id:'monge', t:'Monge', d:'10 sessões de tédio deliberado ou treino de atenção.', ok:() => countDone(['tedio','atencao']) >= 10},
+  {id:'profundo', t:'Águas profundas', d:'10 blocos de foco concluídos.', ok:() => countDone(['foco25','foco45','foco90']) >= 10},
+  {id:'span7', t:'Span 7', d:'Repita uma sequência de 7 blocos.', ok:() => byType('sequencia').some(x => x.m && x.m.span >= 7)},
+  {id:'reflexo', t:'Reflexo de elite', d:'Mediana abaixo de 280 ms no Reflexo.', ok:() => byType('reflexo').some(x => x.m && x.m.median < 280)},
+  {id:'nback3', t:'Três para trás', d:'Sustente o 3-back com 60% de saldo.', ok:() => byType('nback').some(x => x.m && x.m.sustained >= 3)},
+  {id:'stroop', t:'Imune à interferência', d:'Custo Stroop abaixo de 50 ms com 95% de acerto.', ok:() => byType('stroop').some(x => x.m && x.m.interf != null && x.m.interf < 50 && x.m.acc >= 0.95)},
+  {id:'limiar', t:'Limiar cruzado', d:'Índice neural de 600 ou mais.', ok:() => (indexOf('now') || 0) >= 600},
+  {id:'tudo', t:'Tudo ou nada', d:'30 dias seguidos no modo Tudo ou nada.', ok:() => P().tudoStreak >= 30},
+  {id:'apice', t:'Ápice', d:'Chegue ao dia 90 e refaça os 4 testes.', ok:() => { const by = {}; S.tests.forEach(t => (by[t.date] = by[t.date] || new Set()).add(t.type)); return Object.keys(by).some(d => dayNum(d) >= 90 && by[d].size === 4); }}
+];
+function checkAch(quiet) {
+  const p = P(), got = []; if (!p) return got;
+  ACH.forEach(a => { if (!p.ach[a.id] && a.ok()) { p.ach[a.id] = today(); addXp(50, true); got.push(a); if (!quiet) toast(`Conquista: ${a.t} +50 XP`, 'hot'); } });
+  return got;
+}
+
+/* ---------- ações ---------- */
+function toggleMission(id) {
+  if (!ready()) return;
+  const m = M[id], d = today(), r = dayRec(d);
+  if (m.auto || m.timer || r.closed) return;
+  if (r.done[id]) { delete r.done[id]; addXp(-m.xp); }
+  else { r.done[id] = Date.now(); addXp(m.xp); toast(`${m.t} +${m.xp} XP`); buzz(12); popId = id; }
+  checkAch(); touch(); saveDay(d); saveProfile(); render(); popId = null;
+  const el = $(`[data-act="toggle"][data-id="${id}"]`); if (el) el.focus({preventScroll:true});
+}
+function dayEnd(d) { const e = parseD(d); e.setDate(e.getDate() + 1); e.setHours(SHIFT, 0, 0, 0); return e.getTime(); }
+function startTimer(id) {
+  if (!ready()) return;
+  const m = M[id], p = P(), d = today();
+  if (p.timer) return toast('Já existe um cronômetro rodando.', 'bad');
+  if (isDone(d, id)) return;
+  const end = Date.now() + m.timer * 60000;
+  if (end > dayEnd(d)) return toast('Esse bloco terminaria depois das 4h, quando o dia fecha. Faça amanhã mais cedo.', 'bad');
+  p.timer = {mid:id, date:d, end, start:Date.now()};
+  touch(); saveProfile(); render();
+  toast(`Cronômetro iniciado: ${m.timer} min. Largue o celular.`);
+}
+function cancelTimer() { if (!ready()) return; const p = P(); if (!p.timer) return; p.timer = null; touch(); saveProfile(); render(); toast('Bloco abandonado. Não conta.', 'bad'); }
+function timerLeft() { const t = P() && P().timer; if (!t) return ''; const s = Math.max(0, Math.ceil((t.end - Date.now()) / 1000)); return `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`; }
+function tickTimer() {
+  const p = P(); if (!p || !p.timer) return;
+  const t = p.timer;
+  if (Date.now() >= t.end) {
+    p.timer = null;
+    const r = dayRec(t.date), m = M[t.mid];
+    if (m && !r.closed && !r.done[t.mid]) { r.done[t.mid] = Date.now(); addXp(m.xp); toast(`${m.t} concluído +${m.xp} XP`, 'hot'); buzz([60, 40, 60]); saveDay(t.date); checkAch(); }
+    saveProfile(); render();
+  } else updateTimerUI();
+}
+function updateTimerUI() {
+  const p = P(), pill = $('#top-timer'), t = p && p.timer;
+  $('#top-day').hidden = !!t;
+  if (!t) { pill.hidden = true; return; }
+  const nm = M[t.mid].t.replace('Bloco de foco de ', 'Foco '), left = timerLeft();
+  if (pill.hidden || pill.dataset.mid !== t.mid) { pill.dataset.mid = t.mid; pill.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg><span class="tp-n">${esc(nm)}</span><b></b>`; }
+  pill.hidden = false; pill.querySelector('b').textContent = left; pill.setAttribute('aria-label', `Cronômetro de ${nm}: faltam ${left}`);
+  const el = $('#tm-left'); if (el) el.textContent = timerLeft();
+}
+
+/* ---------- gráficos ---------- */
+function wavePath(rest, bump, fire, W, H) {
+  const Y = mv => 14 + (50 - mv) * ((H - 28) / 145), t0 = 0.32, tp = t0 + 0.06;
+  const alpha = t => { if (t <= t0) return 0; const u = (t - t0) / 0.035; return u * Math.exp(1 - u); };
+  const A = 40 - (rest + bump * alpha(tp)), ts = [];
+  for (let i = 0; i <= 120; i++) ts.push(i / 120);
+  for (let t = t0 - 0.01; t < tp + 0.25; t += 0.0016) ts.push(t);
+  ts.sort((a, b) => a - b);
+  let d = '', last = -1;
+  for (const t of ts) {
+    if (t - last < 0.0008) continue; last = t;
+    let v = rest + bump * alpha(t);
+    if (fire) { const z = (t - tp) / (t <= tp ? 0.011 : 0.02); v += A * Math.exp(-z * z); const zu = (t - tp - 0.06) / 0.04; v -= 13 * Math.exp(-zu * zu); }
+    d += (d ? 'L' : 'M') + (t * W).toFixed(1) + ' ' + Y(Math.max(-95, Math.min(48, v))).toFixed(1);
+  }
+  return d;
+}
+function traceSVG(rest, bump, fire, label) {
+  const W = 600, H = 250, Y = mv => 14 + (50 - mv) * ((H - 28) / 145), yT = Y(-55), yR = Y(-70), off = (yT / H).toFixed(4);
+  const gap = -55 - rest, d = wavePath(rest, bump, fire, W, H), ghost = !fire && gap > 0 ? wavePath(rest, gap, true, W, H) : '';
+  let g = '';
+  for (let x = 100; x < W; x += 100) g += `<line class="gl" x1="${x}" x2="${x}" y1="0" y2="${H}"/>`;
+  [40, 0].forEach(v => { g += `<line class="gl" x1="0" x2="${W}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>`; });
+  const tlY = yT - 8;
+  return `<svg class="trace" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><defs><linearGradient id="g-pot" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}"><stop offset="0" style="stop-color:#FFC53D"/><stop offset="${off}" style="stop-color:#FF7A1F"/><stop offset="${off}" style="stop-color:#8FD3FF"/><stop offset="1" style="stop-color:#4C8DFF"/></linearGradient></defs>${g}<line class="rst" x1="0" x2="${W}" y1="${yR.toFixed(1)}" y2="${yR.toFixed(1)}"/><line class="thr" x1="0" x2="${W}" y1="${yT.toFixed(1)}" y2="${yT.toFixed(1)}"/><text x="4" y="${(Y(40) - 8).toFixed(1)}">+40 mV</text><text x="4" y="${(Y(0) - 8).toFixed(1)}">0 mV</text><text class="tl" x="${W - 4}" y="${tlY.toFixed(1)}" text-anchor="end">limiar −55 mV</text>${ghost ? `<path class="ghost" d="${ghost}"/>` : ''}<path class="area" fill="url(#g-pot)" d="${d}L${W} ${H}L0 ${H}Z"/><path class="wave" pathLength="1" stroke="url(#g-pot)" d="${d}"/></svg>`;
+}
+function radarSVG(now, base) {
+  const W = 360, H = 306, cx = 180, cy = 150, R = 100, n = 6, ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+  const pt = (i, v) => [cx + Math.cos(ang(i)) * R * v / 100, cy + Math.sin(ang(i)) * R * v / 100];
+  const poly = vals => vals.map((v, i) => pt(i, clamp(v == null ? 0 : v)).map(x => x.toFixed(1)).join(',')).join(' ');
+  let g = '';
+  [25, 50, 75, 100].forEach(r => { g += `<polygon class="rg${r === 50 ? ' r50' : ''}" points="${poly(Array(n).fill(r))}"/>`; });
+  for (let i = 0; i < n; i++) { const [x, y] = pt(i, 100); g += `<line class="rg" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }
+  let lab = '';
+  ATTRS.forEach((a, i) => {
+    const c = Math.cos(ang(i)), s = Math.sin(ang(i)), x = cx + c * (R + 16), y = cy + s * (R + 16);
+    const an = c > 0.3 ? 'start' : c < -0.3 ? 'end' : 'middle', dy = s < -0.9 ? -14 : s > 0.9 ? 14 : 0;
+    lab += `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${an}">${a.name}</text><text class="rv" x="${x.toFixed(1)}" y="${(y + dy + 15).toFixed(1)}" text-anchor="${an}">${now[i] == null ? '—' : Math.round(now[i])}</text>`;
+  });
+  const hasBase = base.some(v => v != null);
+  return `<svg class="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="Radar dos seis atributos: ${ATTRS.map((a, i) => a.name + ' ' + (now[i] == null ? 'sem medição' : Math.round(now[i]))).join(', ')}">${g}${hasBase ? `<polygon class="rb" points="${poly(base)}"/>` : ''}<polygon class="rn" points="${poly(now)}"/>${lab}</svg>`;
+}
+let sparkN = 0;
+function spark(vals) {
+  const gid = 'sg' + (sparkN++), w = 280, h = 64, lo = Math.max(0, Math.min(...vals, 50) - 8), hi = Math.min(100, Math.max(...vals, 50) + 8);
+  const xs = i => 6 + i * (w - 12) / (vals.length - 1), ys = v => h - 8 - (v - lo) / (hi - lo) * (h - 16);
+  const pts = vals.map((v, i) => xs(i).toFixed(1) + ',' + ys(v).toFixed(1)).join(' ');
+  const lx = xs(vals.length - 1), ly = ys(vals[vals.length - 1]);
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="Tendência das últimas ${vals.length} medições"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A1F" stop-opacity=".34"/><stop offset="1" stop-color="#FF7A1F" stop-opacity="0"/></linearGradient></defs><line class="m" x1="0" x2="${w}" y1="${ys(50).toFixed(1)}" y2="${ys(50).toFixed(1)}"/><polygon class="a" fill="url(#${gid})" points="${xs(0).toFixed(1)},${h} ${pts} ${lx.toFixed(1)},${h}"/><polyline class="l" points="${pts}"/><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="4"/></svg>`;
+}
+function heatmap() {
+  const p = P(), t = today(), cnt = {};
+  let cells = '';
+  for (let dn = 0; dn <= 90; dn++) {
+    const d = addDays(p.start, dn), r = S.days[d], rel = diffDays(t, d);
+    let cls = rel > 0 ? 'fut' : r && r.closed ? r.result : rel === 0 ? 'agora' : 'fut';
+    cnt[cls] = (cnt[cls] || 0) + 1;
+    if (rel === 0) cls += ' hoje';
+    cells += `<i class="hc ${cls}" title="Dia ${dn}${r && r.closed ? ': ' + RES_LABEL[r.result] : ''}"></i>`;
+  }
+  const leg = [['perfeito','Perfeito'],['cumprido','Cumprido'],['salvo','Salvo por token'],['falhou','Falhou'],['fut','Por vir']];
+  const summary = leg.filter(([c]) => cnt[c]).map(([c, n]) => `${n}: ${cnt[c]}`).join(', ');
+  return `<div class="hm" role="img" aria-label="Mapa dos dias 0 a 90. ${summary}">${cells}</div><div class="legend">${leg.map(([c, n]) => `<span><i class="hc ${c}"></i>${n}</span>`).join('')}</div>`;
+}
+
+/* ---------- textos dinâmicos ---------- */
+const fillTxt = s => esc(s).replace('{wake}', esc(P().wake)).replace('{skill}', esc(P().skill));
+function laudo(ix, dn) {
+  const p = P(), d = today(), ry = S.days[addDays(d, -1)], now = new Date(), h = now.getHours();
+  const missing = TESTS.filter(t => !byType(t).length).length;
+  const list = missionsFor(dn), doneN = list.filter(id => isDone(d, id)).length, sub = attrVal('substrato', 'now');
+  if (missing) return `Faltam ${missing} ${plural(missing, 'teste', 'testes')} do diagnóstico. Sem medição, qualquer progresso é opinião.`;
+  if (ry && ry.result === 'falhou') return `Ontem: ${ry.total - ry.missed} de ${ry.total}. Você negociou consigo mesmo e perdeu${ry.xp < 0 ? `, e isso custou ${fmt(-ry.xp)} XP` : ''}. Hoje é a resposta.`;
+  if (dn >= 1 && !doneN && (h >= 18 || h < SHIFT)) return `São ${pad2(h)}h${pad2(now.getMinutes())} e nenhuma missão foi feita. O dia fecha às 4h. Ainda dá.`;
+  if (sub != null && sub < 45) return `Substrato em ${Math.round(sub)}. Nenhuma técnica compensa sono ruim e corpo parado. Comece pela base.`;
+  if (p.streak >= 7) return `${p.streak} dias seguidos. Isso já virou identidade. Não quebre.`;
+  if (ix < 450) return `Índice ${ix}: abaixo da média. É um ponto de partida honesto, e daqui só existe um caminho.`;
+  if (ix < 600) return `Índice ${ix}: na média, exatamente onde os algoritmos querem você. Faltam ${600 - ix} pontos para o limiar.`;
+  if (ix < 750) return 'Limiar cruzado. A maioria para aqui. Ficar acima custa o mesmo que chegar.';
+  return `Índice ${ix}. Alto desempenho se mantém com o mesmo básico de sempre: sono, foco e prática.`;
+}
+
+/* ---------- telas ---------- */
+function renderPainel() {
+  const p = P(), d = today(), dn = dayNum(d), ph = phaseOf(dn), ix = indexOf('now');
+  const list = missionsFor(dn), doneN = list.filter(id => isDone(d, id)).length, c = list.length ? doneN / list.length : 0;
+  const tol = p.mode === 'tudo' ? 1 : 3, need = Math.max(1, list.length - tol), fire = list.length > 0 && doneN >= need;
+  const rest = toMv(ix), gap = -55 - rest, bump = fire ? gap : gap * doneN / need, left = need - doneN, pendN = list.length - doneN;
+  const L = levelOf(p.xp), lo = xpFor(L), hi = xpFor(L + 1), pend = list.filter(id => !isDone(d, id));
+  const now = ATTRS.map(a => attrVal(a.id, 'now')), base = ATTRS.map(a => attrVal(a.id, 'base'));
+  const line = ix == null
+    ? `<b>Sem medição.</b> Faça os 4 testes do diagnóstico para calcular seu potencial de repouso.`
+    : fire
+      ? `<b>Disparo.</b> ${doneN} de ${list.length} missões: o dia já conta para a sequência.` + (!pendN ? ' Dia perfeito.' : p.mode === 'tudo' ? ` Cada missão que faltar ainda custa o dobro do XP.` : ` Faça ${pendN === 1 ? 'a última' : `as ${pendN} restantes`} para ganhar o bônus de dia perfeito.`)
+      : `Hoje: ${doneN} de ${list.length} missões, <b>+${Math.round(bump)} mV</b> de estímulo. Faltam <b>${left} ${plural(left, 'missão', 'missões')}</b> para cruzar o limiar e o dia contar.`;
+  const rows = ATTRS.map((a, k) => { const n = now[k], b = base[k], dl = n != null && b != null ? Math.round(n - b) : null; return `<tr><td>${a.name}<br><span class="small mute">${a.src}</span></td><td class="num">${b == null ? '—' : Math.round(b)}</td><td class="num"><b>${n == null ? '—' : Math.round(n)}</b></td><td class="num ${dl > 0 ? 'dpos' : dl < 0 ? 'dneg' : ''}">${dl == null || dl === 0 ? '' : sgn(dl)}</td></tr>`; }).join('');
+  $('#painel').innerHTML = `
+<section class="pot" aria-labelledby="pot-t" style="--act:${(fire ? 1 : clamp(doneN / need, 0, 1)).toFixed(2)}">
+ <div class="pot-head"><div><p class="lbl" id="pot-t">Potencial de repouso</p><p class="pot-mv">${ix == null ? '—' : mvTxt(rest)}<small>mV</small></p></div>
+ <div class="pot-ix"><p class="lbl">Índice neural</p><b>${ix == null ? '—' : ix}</b><span class="chip ${bandCls(ix)}">${band(ix)}</span></div></div>
+ ${traceSVG(rest, bump, fire, `Seu traçado: repouso em ${mvTxt(rest)} mV, estímulo de hoje de ${Math.round(bump)} mV, ${fire ? 'disparou' : 'ainda abaixo do limiar'}.`)}
+ <p class="key"><span>média −70 mV</span>${!fire && gap > 0 ? '<span class="gh">disparo que falta</span>' : ''}</p>
+ <p class="pot-line">${line}</p>
+</section>
+<div class="stats">
+ <div class="stat"><span class="lbl">Nível ${L}</span><b>${rankOf(L)}</b><div class="xpbar"><i style="width:${clamp((p.xp - lo) / (hi - lo) * 100).toFixed(1)}%"></i></div><span class="small mute">${fmt(p.xp)} de ${fmt(hi)} XP</span></div>
+ <div class="stat"><span class="lbl">Sequência</span><b>${p.streak} ${plural(p.streak, 'dia', 'dias')}</b><span class="small mute">Melhor: ${p.bestStreak}</span></div>
+ <div class="stat"><span class="lbl">Tokens</span><b>${p.tokens} de 3</b><span class="small mute">Salvam a sequência num dia ruim</span></div>
+ <div class="stat"><span class="lbl">Fase</span><b>${ph.name}</b><span class="small mute">${ph.ap}, dia ${dn}</span></div>
+</div>
+<section class="laudo"><p class="lbl">Laudo do dia</p><p>${esc(laudo(ix, dn))}</p></section>
+<section class="card"><div class="card-h"><h2>Hoje</h2><span class="small mute">${doneN} de ${list.length}</span></div><div class="prog"><i style="width:${(c * 100).toFixed(1)}%"></i></div>
+ ${pend.length ? `<ul class="pend">${pend.slice(0, 4).map(id => `<li>${esc(M[id].t)}</li>`).join('')}${pend.length > 4 ? `<li>e mais ${pend.length - 4}</li>` : ''}</ul>` : `<p class="small" style="margin-top:10px">Tudo feito. ${dn ? 'O dia perfeito vale +50 XP no fechamento.' : 'Diagnóstico completo. Amanhã começa o Reset.'}</p>`}
+ <p style="margin-top:14px"><a class="btn sm" href="#missoes">Abrir missões</a></p></section>
+<section class="card"><h2>Atributos</h2><div class="attrs">${radarSVG(now, base)}<table class="tbl"><thead><tr><th>Atributo</th><th class="num">Base</th><th class="num">Agora</th><th class="num">Δ</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <p class="small mute" style="margin-top:12px">Contorno azul: linha de base. Área laranja: agora, pela média das 3 últimas medições.</p></section>
+<section class="card"><h2>Mapa dos 90 dias</h2>${heatmap()}</section>
+<section class="card"><h2>Conquistas</h2><div class="ach">${ACH.map(a => `<div class="${p.ach[a.id] ? 'on' : ''}"><b>${a.t}</b><span>${p.ach[a.id] ? 'Desbloqueada' : a.d}</span></div>`).join('')}</div></section>
+<p class="sync" id="sync-line">${SYNC_TXT[syncState]}</p>`;
+  sweepTrace();
+}
+function missionCard(id, d) {
+  const m = M[id], p = P(), done = isDone(d, id), tm = p.timer, running = tm && tm.mid === id && tm.date === d;
+  const ck = '<i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#1C0C02" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>';
+  const box = m.auto || m.timer ? `<span class="chk${m.auto ? ' auto' : ''}" aria-hidden="true">${ck}</span>` : `<button class="chk" type="button" role="checkbox" aria-checked="${done}" aria-label="${esc(m.t)}" data-act="toggle" data-id="${id}">${ck}</button>`;
+  let act = '';
+  if (m.auto && !done) act = '<a class="btn sm" href="#lab">Abrir laboratório</a>';
+  if (m.timer && !done) act = running ? `<span class="count" id="tm-left">${timerLeft()}</span><button class="btn sm danger" type="button" data-act="cancel">Abandonar</button>` : `<button class="btn sm" type="button" data-act="timer" data-id="${id}"${p.timer ? ' disabled' : ''}>Iniciar ${m.timer} min</button>`;
+  const tag = m.auto ? 'Automática' : m.timer ? 'Cronometrada' : '';
+  return `<li class="mi${done ? ' done' : ''}${popId === id ? ' pop' : ''}">${box}<div><h3>${esc(m.t)}</h3><p class="d">${fillTxt(m.d)}</p><div class="meta">${m.xp ? `<span class="xp">+${m.xp} XP</span>` : ''}<span class="chip">${esc(m.attr)}</span>${tag ? `<span class="chip cold">${tag}</span>` : ''}${done ? '<span class="chip ok">Feita</span>' : ''}${act}</div>${m.why ? `<details data-why="${id}"${openWhy.has(id) ? ' open' : ''}><summary>Por quê</summary><p>${esc(m.why)}</p></details>` : ''}</div></li>`;
+}
+function renderMissoes() {
+  const p = P(), d = today(), dn = dayNum(d), ph = phaseOf(dn), list = missionsFor(dn), doneN = list.filter(id => isDone(d, id)).length;
+  const tol = dn === 0 ? null : p.mode === 'tudo' ? 1 : 3, mins = Math.max(0, Math.floor((dayEnd(d) - Date.now()) / 60000));
+  $('#missoes').innerHTML = `<header class="mhead"><p class="lbl">${ph.name}, ${ph.ap.toLowerCase()}</p><h1>Dia ${dn}</h1><div class="prog"><i style="width:${list.length ? (doneN / list.length * 100).toFixed(1) : 0}%"></i></div>
+<p class="small mute">${doneN} de ${list.length} feitas. ${tol == null ? 'O dia 0 não tem penalidade.' : `Tolerância: ${tol} ${plural(tol, 'falha', 'falhas')}.`} O dia fecha às 4h, em ${Math.floor(mins / 60)} h ${pad2(mins % 60)} min.</p></header>
+<ul class="mlist">${list.map(id => missionCard(id, d)).join('')}</ul>
+<p class="mfoot">${p.mode === 'tudo' ? 'Modo Tudo ou nada: cada missão perdida custa o dobro do XP que valeria.' : 'Modo Padrão: missão perdida não custa XP, mas conta para a tolerância.'}</p>`;
+}
+function testCard(ty, d) {
+  const ti = TINFO[ty], l = byType(ty), last = l.length ? l[l.length - 1].score : null, base = l.length ? l[0].score : null, best = l.length ? Math.max(...l.map(t => t.score)) : null;
+  const v = x => x == null ? '—' : x;
+  return `<article class="tcard"><div class="tc-h"><h3>${ti.name}</h3><span class="chip">${ti.attr}</span>${l.some(t => t.date === d) ? '<span class="chip ok">Feito hoje</span>' : ''}</div><p class="small mute">${ti.what} Duração: ${ti.dur}.</p>
+<div class="tc-s"><div><span class="lbl">Última</span><b>${v(last)}</b></div><div><span class="lbl">Base</span><b>${v(base)}</b></div><div><span class="lbl">Melhor</span><b>${v(best)}</b></div></div>
+${l.length > 1 ? spark(l.slice(-20).map(t => t.score)) : `<p class="small mute">${l.length ? 'Meça de novo em outro dia para ver a tendência.' : 'Sem medições ainda.'}</p>`}
+<button class="btn ${l.length ? 'soft' : 'pri'}" type="button" data-test="${ty}">${l.length ? 'Medir de novo' : 'Iniciar'}</button></article>`;
+}
+function renderLab() {
+  const d = today(), have = TESTS.filter(t => byType(t).length).length;
+  $('#lab').innerHTML = `<header class="mhead"><h1>Laboratório</h1><p class="lede">Os testes medem. O treino acontece nas missões. Para comparar, use o mesmo aparelho e um horário parecido.</p></header>
+${have < 4 ? `<div class="banner"><b>Diagnóstico: ${have} de 4 testes.</b> <span class="mute">Cerca de 6 minutos no total, num lugar quieto. O primeiro resultado de cada teste vira sua linha de base.</span></div>` : ''}
+<div class="tgrid">${TESTS.map(ty => testCard(ty, d)).join('')}</div>
+<p class="small mute">Pontuação de 0 a 100, em que 50 é a média aproximada de adultos usando celular. Não é avaliação clínica.</p>`;
+}
+function renderProtocolo() {
+  const p = P(), cur = p ? phaseOf(dayNum(today())).n : -1;
+  const items = PHASES.map(ph => {
+    const st = cur === ph.n ? 'agora' : cur > ph.n ? 'feito' : '';
+    const range = ph.to === Infinity ? `Dia ${ph.from} em diante` : ph.from === ph.to ? `Dia ${ph.from}` : `Dias ${ph.from} a ${ph.to}`;
+    return `<li class="${st}"><span class="mv">${mvTxt(ph.mv)} mV</span><div><h3>${ph.name}</h3><p class="small mute">${ph.ap}. ${range}.${st === 'agora' ? ' <b class="now">Você está aqui.</b>' : ''}</p><p>${ph.text}</p><p class="small mute">${ph.mech}</p><div class="ms">${ph.list.map(id => `<span class="chip">${esc(M[id].t)}</span>`).join('')}</div></div></li>`;
+  }).join('');
+  const ct = p ? `<section class="card"><h2>Seu contrato</h2><p class="small mute">Assinado em ${parseD(p.start).toLocaleDateString('pt-BR')}. Modo ${p.mode === 'tudo' ? 'Tudo ou nada' : 'Padrão'}. Habilidade-alvo: ${esc(p.skill)}.</p><p style="margin-top:8px">Eu, <b>${esc(p.name)}</b>, aceito ser medido. Por 90 dias, o placar decide e o humor não vota.</p>${p.stake ? `<p style="margin-top:8px">Se eu desistir: <b>${esc(p.stake)}</b></p>` : ''}</section>` : '';
+  $('#protocolo').innerHTML = `<header class="mhead"><h1>Protocolo</h1><p class="lede">Noventa dias em cinco fases, cada uma com alvo, mecanismo e missões diárias. O dia vira às 4h da manhã.</p></header>
+<ol class="ph-list">${items}</ol>${ct}
+<div class="prose"><h2>Pontuação</h2><p>Nível mede esforço: cada missão cumprida vale XP. O índice neural mede resultado e só se move com os testes e com os hábitos que você registra. Um não compra o outro.</p>
+<table class="tbl"><tbody><tr><td>Dia perfeito</td><td class="num">+50 XP</td></tr><tr><td>Primeiro teste de cada tipo no dia</td><td class="num">+40 XP</td></tr><tr><td>Recorde pessoal num teste</td><td class="num">+25 XP</td></tr><tr><td>Conquista</td><td class="num">+50 XP</td></tr></tbody></table>
+<h2>Sequência e tokens</h2><p>A sequência conta dias seguidos dentro da tolerância. A cada 7 dias você ganha um token de recuperação, até 3. Num dia fora da tolerância, um token é gasto sozinho e a sequência sobrevive.</p>
+<h2>Modos</h2><table class="tbl"><thead><tr><th></th><th>Padrão</th><th>Tudo ou nada</th></tr></thead><tbody><tr><td>Falhas toleradas por dia</td><td>3</td><td>1</td></tr><tr><td>Missão perdida</td><td>Sem custo</td><td>Custa 2× o XP dela</td></tr><tr><td>Dia sem registro</td><td>Dia perdido</td><td>Dia perdido e XP perdido</td></tr><tr><td>Trocar de modo</td><td>Grátis</td><td>Custa 500 XP</td></tr></tbody></table>
+<p>Perdas pesam cerca de duas vezes mais que ganhos equivalentes (Kahneman e Tversky, 1979). Os apps que disputam sua atenção usam essa assimetria contra você. O Limiar usa a mesma assimetria a favor do seu objetivo.</p></div>`;
+}
+
+/* ---------- testes cognitivos ---------- */
+function makeSession() {
+  const ids = new Set(), rafs = new Set(), offs = [];
+  const s = {
+    alive:true,
+    timeout(fn, ms) { const id = setTimeout(() => { ids.delete(id); if (s.alive) fn(); }, ms); ids.add(id); return id; },
+    clear(id) { clearTimeout(id); ids.delete(id); },
+    wait(ms) { return new Promise(res => s.timeout(res, ms)); },
+    raf(fn) { const id = requestAnimationFrame(t => { rafs.delete(id); if (s.alive) fn(t); }); rafs.add(id); return id; },
+    on(el, ev, fn, opt) { el.addEventListener(ev, fn, opt); offs.push(() => el.removeEventListener(ev, fn, opt)); },
+    kill() { s.alive = false; ids.forEach(clearTimeout); rafs.forEach(cancelAnimationFrame); offs.forEach(f => f()); ids.clear(); rafs.clear(); }
+  };
+  return s;
+}
+function testReflexo(stage, s, done) {
+  const N = 15;
+  stage.innerHTML = `<div class="rt"><button class="rt-pad" type="button" id="rt-pad" aria-label="Painel de reação"><span class="rt-big" id="rt-big"></span><span class="rt-sub" id="rt-sub">Aguarde o sinal</span></button><p class="rt-meta">Tentativa <span id="rt-n">1</span> de ${N}</p></div>`;
+  const pad = $('#rt-pad', stage), big = $('#rt-big', stage), sub = $('#rt-sub', stage), nEl = $('#rt-n', stage), rts = [];
+  let i = 0, falses = 0, state = 'idle', onset = 0, fore = 0, lim = 0;
+  const set = (cls, b, t) => { pad.className = 'rt-pad ' + cls; big.textContent = b; sub.textContent = t; };
+  const run = () => { if (state !== 'go') return; big.textContent = Math.round(performance.now() - onset); s.raf(run); };
+  function next() {
+    if (i >= N) return finish();
+    nEl.textContent = i + 1; state = 'wait'; set('wait', '', 'Aguarde o sinal');
+    fore = s.timeout(() => s.raf(() => { if (state !== 'wait') return; state = 'go'; pad.className = 'rt-pad go'; sub.textContent = 'Toque!'; onset = performance.now(); s.raf(run); lim = s.timeout(miss, 2000); }), 1500 + Math.random() * 3000);
+  }
+  function miss() { if (state !== 'go') return; state = 'res'; rts.push(2000); i++; set('bad', '—', 'Lapso: sem resposta'); s.timeout(next, 1000); }
+  function hit() {
+    if (state === 'wait') { s.clear(fore); state = 'res'; falses++; buzz(80); set('bad', 'Cedo', 'Falsa largada'); s.timeout(next, 1200); }
+    else if (state === 'go') { const rt = performance.now() - onset; s.clear(lim); state = 'res'; rts.push(rt); i++; set(rt > 500 ? 'slow' : 'hit', Math.round(rt), rt > 500 ? 'Lapso: acima de 500 ms' : 'milissegundos'); s.timeout(next, 800); }
+  }
+  s.on(pad, 'pointerdown', e => { e.preventDefault(); hit(); });
+  s.on(document, 'keydown', e => { if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) hit(); } });
+  function finish() {
+    const med = median(rts), best = Math.min(...rts), lapses = rts.filter(r => r > 500).length;
+    const score = clamp((450 - med) / 2.5 - 4 * lapses - 3 * falses);
+    done({score, m:{median:Math.round(med), best:Math.round(best), lapses, falses}, rows:[['Mediana', `${Math.round(med)} ms`], ['Melhor', `${Math.round(best)} ms`], ['Lapsos, acima de 500 ms', lapses], ['Falsas largadas', falses]], note:'Tela e toque do celular somam algumas dezenas de milissegundos. Compare você com você, no mesmo aparelho.'});
+  }
+  s.timeout(next, 500);
+}
+function testSequencia(stage, s, done) {
+  stage.innerHTML = `<div class="cs"><p class="cs-info">Tamanho <b id="cs-len">3</b>, tentativa <b id="cs-try">1</b> de 2</p><div class="cs-grid" id="cs-grid">${Array.from({length:16}, (_, k) => `<button class="cs-cell" type="button" data-k="${k}" aria-label="Bloco ${k + 1}" disabled></button>`).join('')}</div><p class="cs-msg" id="cs-msg" aria-live="polite">Observe</p></div>`;
+  const grid = $('#cs-grid', stage), cells = $$('.cs-cell', grid), msg = $('#cs-msg', stage);
+  let len = 3, attempt = 1, best = 0, seq = [], pos = 0, live = false, trials = 0;
+  const lock = on => cells.forEach(c => { c.disabled = !on; });
+  async function trial() {
+    $('#cs-len', stage).textContent = len; $('#cs-try', stage).textContent = attempt;
+    seq = shuffle([...Array(16).keys()]).slice(0, len); pos = 0; live = false; lock(false);
+    grid.className = 'cs-grid'; msg.textContent = 'Observe';
+    await s.wait(700);
+    for (const k of seq) { cells[k].classList.add('lit'); await s.wait(550); cells[k].classList.remove('lit'); await s.wait(250); }
+    msg.textContent = 'Repita a sequência'; live = true; lock(true); grid.classList.add('live');
+  }
+  s.on(grid, 'click', e => {
+    const c = e.target.closest('.cs-cell'); if (!c || !live) return;
+    const k = +c.dataset.k; c.classList.add('tap'); s.timeout(() => c.classList.remove('tap'), 170);
+    if (k === seq[pos]) {
+      pos++;
+      if (pos === len) { live = false; lock(false); trials++; best = len; grid.classList.add('ok'); msg.textContent = 'Correto'; len++; attempt = 1; s.timeout(len > 9 ? finish : trial, 900); }
+    } else {
+      live = false; lock(false); trials++; buzz(80); grid.classList.add('bad'); msg.textContent = 'Ordem errada';
+      if (attempt === 1) { attempt = 2; s.timeout(trial, 1000); } else s.timeout(finish, 900);
+    }
+  });
+  function finish() { const span = best || 2; done({score:clamp(50 + (span - 5) * 15), m:{span}, rows:[['Span', `${span} blocos`], ['Tentativas', trials]], note:'Adultos costumam ficar perto de 5 ou 6 blocos.'}); }
+  trial();
+}
+const SC = [{n:'VERMELHO', c:'#FF4A3D'}, {n:'AZUL', c:'#3D8BFF'}, {n:'VERDE', c:'#2FD07A'}, {n:'AMARELO', c:'#FFD43B'}];
+function testStroop(stage, s, done) {
+  const tr = [];
+  for (let k = 0; k < 4; k++) tr.push({w:rnd(4), ink:rnd(4), warm:true});
+  const main = [];
+  for (let k = 0; k < 16; k++) main.push({w:k % 4, ink:k % 4});
+  for (let k = 0; k < 16; k++) { let ink; do { ink = rnd(4); } while (ink === k % 4); main.push({w:k % 4, ink}); }
+  tr.push(...shuffle(main));
+  stage.innerHTML = `<div class="st"><p class="st-meta"><span id="st-n">1</span> de ${tr.length}</p><div class="st-word fix" id="st-word">+</div><div class="st-keys" id="st-keys">${SC.map((c, k) => `<button class="st-key" type="button" data-k="${k}" style="--c:${c.c}" aria-label="${c.n.toLowerCase()}"><i></i><span>${c.n.toLowerCase()}</span></button>`).join('')}</div></div>`;
+  const word = $('#st-word', stage), res = [];
+  let i = -1, onset = 0, waiting = false, lim = 0;
+  async function next() {
+    i++; if (i >= tr.length) return finish();
+    $('#st-n', stage).textContent = i + 1; word.textContent = '+'; word.style.color = ''; word.className = 'st-word fix';
+    await s.wait(350);
+    s.raf(() => { const t = tr[i]; word.textContent = SC[t.w].n; word.style.color = SC[t.ink].c; word.className = 'st-word'; onset = performance.now(); waiting = true; lim = s.timeout(() => answer(-1), 2500); });
+  }
+  function answer(k) {
+    if (!waiting) return; waiting = false; s.clear(lim);
+    const t = tr[i], ok = k === t.ink;
+    res.push({cong:t.w === t.ink, ok, rt:performance.now() - onset, warm:!!t.warm});
+    if (!ok) { word.className = 'st-word err'; buzz(60); }
+    s.timeout(next, ok ? 200 : 500);
+  }
+  s.on($('#st-keys', stage), 'pointerdown', e => { const b = e.target.closest('.st-key'); if (!b) return; e.preventDefault(); answer(+b.dataset.k); });
+  s.on(document, 'keydown', e => { const n = '1234'.indexOf(e.key); if (n >= 0) answer(n); });
+  function finish() {
+    const sc = res.filter(r => !r.warm), inc = sc.filter(r => !r.cong);
+    const acc = sc.filter(r => r.ok).length / sc.length, accInc = inc.filter(r => r.ok).length / inc.length;
+    const rc = sc.filter(r => r.cong && r.ok).map(r => r.rt), ri = inc.filter(r => r.ok).map(r => r.rt), mc = mean(rc), mi = mean(ri);
+    let score = 0, interf = null;
+    if (rc.length && ri.length) {
+      interf = mi - mc; const ies = mi / Math.max(accInc, 0.05);
+      score = 0.6 * clamp((1400 - ies) / 8) + 0.4 * clamp(100 - Math.max(0, interf) * 0.5);
+      if (acc < 0.6) score = Math.min(score, 20);
+    }
+    const ms = x => isNaN(x) ? '—' : `${Math.round(x)} ms`;
+    done({score, m:{acc:+acc.toFixed(3), cong:isNaN(mc) ? null : Math.round(mc), inc:isNaN(mi) ? null : Math.round(mi), interf:interf == null ? null : Math.round(interf)}, rows:[['Acerto', `${Math.round(acc * 100)}%`], ['Congruentes', ms(mc)], ['Incongruentes', ms(mi)], ['Custo de interferência', interf == null ? '—' : `${Math.round(interf)} ms`]], note:'O custo de interferência é o tempo extra que o cérebro gasta para frear a leitura automática. Se você tem daltonismo, este teste não vale para você.'});
+  }
+  next();
+}
+const NL = ['C','H','K','L','Q','R','S','T'];
+function testNback(stage, s, done) {
+  stage.innerHTML = `<div class="nb"><p class="nb-meta" id="nb-meta"></p><div class="nb-letter" id="nb-l" aria-live="off"></div><button class="nb-btn" type="button" id="nb-btn">Igual</button><p class="small mute" id="nb-hint"></p></div>`;
+  const meta = $('#nb-meta', stage), L = $('#nb-l', stage), btn = $('#nb-btn', stage), hint = $('#nb-hint', stage), blocks = [];
+  let level = 2, block = 0, seq = [], targets = new Set(), i = -1, responded = false, hits = 0, fas = 0, running = false, between = false;
+  function gen(N) {
+    const T = 12 + N; targets = new Set(shuffle([...Array(12).keys()].map(x => x + N)).slice(0, 4)); seq = [];
+    for (let k = 0; k < T; k++) { if (targets.has(k)) seq.push(seq[k - N]); else { let c; do { c = NL[rnd(NL.length)]; } while (k >= N && c === seq[k - N]); seq.push(c); } }
+  }
+  async function runBlock() {
+    gen(level); i = -1; hits = 0; fas = 0; between = false;
+    btn.textContent = 'Igual'; btn.className = 'nb-btn';
+    meta.textContent = `Bloco ${block + 1} de 3: ${level}-back`;
+    hint.textContent = `Toque em Igual quando a letra repetir a de ${level} ${plural(level, 'posição', 'posições')} atrás.`;
+    await s.wait(900); running = true;
+    for (let k = 0; k < seq.length; k++) {
+      i = k; responded = false; btn.className = 'nb-btn'; L.textContent = seq[k];
+      await s.wait(500); L.textContent = '';
+      await s.wait(2000);
+    }
+    running = false;
+    const hr = hits / targets.size, far = fas / (seq.length - targets.size), pn = hr - far;
+    blocks.push({level, hr, far, p:pn, score:clamp(20 * level + 40 * pn - 20)});
+    block++;
+    if (pn >= 0.75) level = Math.min(5, level + 1); else if (pn < 0.4) level = Math.max(1, level - 1);
+    if (block >= 3) return finish();
+    between = true;
+    meta.textContent = `Bloco ${block}: ${Math.round(hr * 100)}% de acertos e ${Math.round(far * 100)}% de alarmes falsos.`;
+    hint.textContent = `Próximo bloco: ${level}-back.`;
+    btn.textContent = 'Continuar'; btn.className = 'nb-btn next';
+  }
+  function press() {
+    if (between) { runBlock(); return; }
+    if (!running || i < 0 || responded) return;
+    responded = true;
+    if (targets.has(i)) { hits++; btn.className = 'nb-btn ok'; } else { fas++; btn.className = 'nb-btn bad'; buzz(60); }
+  }
+  s.on(btn, 'pointerdown', e => { e.preventDefault(); press(); });
+  s.on(document, 'keydown', e => { if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) press(); } });
+  function finish() {
+    const best = blocks.reduce((a, b) => b.score > a.score ? b : a), sustained = Math.max(0, ...blocks.filter(b => b.p >= 0.6).map(b => b.level));
+    done({score:best.score, m:{best:best.level, sustained, p:+best.p.toFixed(2)}, rows:blocks.map((b, k) => [`Bloco ${k + 1}, ${b.level}-back`, `${Math.round(b.hr * 100)}% acertos, ${Math.round(b.far * 100)}% falsos`]), note:'Saldo é acerto menos alarme falso. Manter 60% de saldo num nível conta como domínio daquele nível.'});
+  }
+  runBlock();
+}
+const TEST_FN = {reflexo:testReflexo, sequencia:testSequencia, stroop:testStroop, nback:testNback};
+const Runner = {
+  sess:null, type:null, opener:null,
+  open(ty) {
+    if (!P() || !ready()) return;
+    this.type = ty; this.opener = document.activeElement;
+    $('#runner-t').textContent = TINFO[ty].name; $('#runner').hidden = false; document.body.classList.add('lock');
+    this.intro();
+  },
+  kill() { if (this.sess) this.sess.kill(); this.sess = null; },
+  intro() {
+    this.kill(); const ti = TINFO[this.type], st = $('#runner-stage');
+    st.innerHTML = `<div class="rintro"><p class="lbl">Mede ${ti.attr.toLowerCase()}</p><h2>${ti.name}</h2><p>${ti.what}</p><ol class="how">${ti.how.map(h => `<li>${esc(h)}</li>`).join('')}</ol><p class="small mute">${ti.origin} Duração: ${ti.dur}.</p><button class="btn pri" type="button" id="rn-go">Começar</button></div>`;
+    $('#rn-go').addEventListener('click', () => this.countdown()); $('#rn-go').focus();
+  },
+  async countdown() {
+    this.kill(); const s = this.sess = makeSession(), st = $('#runner-stage');
+    for (const n of [3, 2, 1]) { st.innerHTML = `<div class="cd" aria-live="assertive">${n}</div>`; await s.wait(650); }
+    TEST_FN[this.type](st, s, r => this.result(r));
+  },
+  result(res) {
+    this.kill();
+    const ty = this.type, d = today(), prev = byType(ty), best = prev.length ? Math.max(...prev.map(t => t.score)) : null, base = prev.length ? prev[0].score : null;
+    const firstToday = !prev.some(t => t.date === d), autos = missionsFor(dayNum(d)).filter(id => M[id].auto), before = autos.filter(id => isDone(d, id));
+    const score = Math.round(clamp(res.score));
+    const rec = {id:'t' + Date.now().toString(36) + rnd(1e6).toString(36), type:ty, date:d, ts:Date.now(), score, m:clone(res.m)};
+    S.tests.push(rec);
+    let xp = 0; const record = best != null && score > best;
+    if (firstToday) xp += addXp(40, true);
+    if (record) xp += addXp(25, true);
+    autos.forEach(id => { if (!before.includes(id) && isDone(d, id) && M[id].xp) xp += addXp(M[id].xp, true); });
+    const got = checkAch(true); touch(); saveTest(rec); saveProfile();
+    $('#runner-stage').innerHTML = `<div class="res"><p class="lbl">${TINFO[ty].attr}</p><p class="res-score">${score}<small>/100</small></p><p class="res-band">${scoreBand(score)}</p>
+<dl class="res-m">${res.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+<p>${base == null ? 'Esta é sua linha de base.' : `Linha de base: ${base}. ${record ? `Recorde pessoal; o anterior era ${best}.` : `Melhor: ${best}.`}`}</p>
+<p class="res-xp">${xp ? `+${xp} XP` : 'Sem XP: este teste já pontuou hoje.'}</p>${got.length ? `<p class="res-ach">Conquista: ${got.map(a => esc(a.t)).join(', ')} (+${50 * got.length} XP)</p>` : ''}
+<p class="small mute">${esc(res.note)}</p><div class="row"><button class="btn" type="button" id="rn-again">Refazer</button><button class="btn pri" type="button" id="rn-done">Concluir</button></div></div>`;
+    $('#rn-again').addEventListener('click', () => this.intro());
+    $('#rn-done').addEventListener('click', () => this.close()); $('#rn-done').focus();
+  },
+  close() { this.kill(); $('#runner').hidden = true; document.body.classList.remove('lock'); render(); if (this.opener && this.opener.isConnected) this.opener.focus({preventScroll:true}); }
+};
+
+/* ---------- moldura: avisos, painéis, rotas ---------- */
+function toast(msg, kind) {
+  const t = document.createElement('div'); t.className = 'toast ' + (kind || ''); t.textContent = msg;
+  $('#toasts').appendChild(t); setTimeout(() => t.classList.add('out'), 2800); setTimeout(() => t.remove(), 3200);
+}
+let sheetOpener = null;
+function sheet(html, mount) {
+  sheetOpener = document.activeElement;
+  const body = $('#sheet-body'); body.innerHTML = html; $('#sheet').hidden = false; document.body.classList.add('lock');
+  if (mount) mount(body);
+  const f = body.querySelector('button, input, textarea, a'); if (f) f.focus({preventScroll:true});
+}
+function closeSheet() {
+  if ($('#sheet').hidden) return;
+  $('#sheet').hidden = true; if ($('#runner').hidden) document.body.classList.remove('lock');
+  if (sheetOpener && sheetOpener.isConnected) sheetOpener.focus({preventScroll:true});
+}
+function showReport(rep) {
+  const p = P(), bad = rep.days.some(x => x.result === 'falhou'), shown = rep.days.slice(-7).reverse();
+  const rows = shown.map(x => `<tr><td>Dia ${x.dn}</td><td>${x.total - x.missed} de ${x.total}</td><td><span class="chip ${RES_CHIP[x.result]}">${RES_LABEL[x.result]}</span></td><td class="num">${x.xp ? sgn(x.xp) : '0'} XP</td></tr>`).join('');
+  const tokens = rep.days.filter(x => x.token).length;
+  sheet(`<h2>${bad ? 'A conta chegou' : 'Dias fechados'}</h2>
+<p>${bad ? `Dias fora da tolerância quebram a sequência${p.mode === 'tudo' ? ', e cada missão perdida custou o dobro do XP que valeria.' : '.'}` : 'Tudo dentro da tolerância. A sequência segue.'}</p>
+<table class="tbl"><tbody>${rows}</tbody></table>${rep.days.length > 7 ? `<p class="small mute">E mais ${rep.days.length - 7} dias anteriores.</p>` : ''}
+<p>Saldo: <b>${sgn(rep.xp) || '0'} XP</b>. Sequência atual: <b>${p.streak}</b>.${tokens ? ` Você ganhou ${tokens} ${plural(tokens, 'token', 'tokens')} de recuperação.` : ''}</p>
+<button class="btn pri" type="button" data-close>Entendido</button>`);
+}
+function openSettings() {
+  const p = P(); if (!p) return;
+  sheet(`<button class="btn sm sheet-x" type="button" data-close>Fechar</button><h2>Ajustes</h2>
+<form id="set-f" style="display:grid;gap:14px">
+<div class="field"><label for="s-name">Nome ou codinome</label><input class="inp" id="s-name" maxlength="40" value="${esc(p.name)}"></div>
+<div class="field"><label for="s-skill">Habilidade-alvo</label><input class="inp" id="s-skill" maxlength="60" value="${esc(p.skill)}"></div>
+<div class="field"><label for="s-wake">Horário de despertar</label><input class="inp" id="s-wake" type="time" value="${esc(p.wake)}"></div>
+<button class="btn pri" type="submit">Salvar ajustes</button></form>
+<h3>Modo</h3><p>Modo atual: <b>${p.mode === 'tudo' ? 'Tudo ou nada' : 'Padrão'}</b>.</p>
+<button class="btn${p.mode === 'tudo' ? ' danger' : ''}" type="button" id="s-mode">${p.mode === 'tudo' ? 'Trocar para Padrão (custa 500 XP)' : 'Trocar para Tudo ou nada'}</button>
+<h3>Dados</h3><p class="small mute" id="s-sync">${SYNC_TXT[syncState]}</p>
+<button class="btn" type="button" id="s-copy">Copiar meus dados</button><textarea class="inp" id="s-dump" readonly hidden aria-label="Seus dados em JSON"></textarea>
+<h3>Recomeçar</h3><p class="small mute">Apaga testes, dias, XP e contrato. Não tem volta.</p>
+<div class="field"><label for="s-reset">Digite RECOMEÇAR para liberar o botão</label><input class="inp" id="s-reset" autocomplete="off"></div>
+<button class="btn danger" type="button" id="s-reset-btn" disabled>Apagar e recomeçar</button>`, body => {
+    $('#set-f', body).addEventListener('submit', e => {
+      e.preventDefault(); if (!ready()) return;
+      const n = $('#s-name', body).value.trim(), sk = $('#s-skill', body).value.trim(), w = $('#s-wake', body).value;
+      if (!n || !sk || !w) return toast('Preencha nome, habilidade e horário.', 'bad');
+      Object.assign(p, {name:n, skill:sk, wake:w}); touch(); saveProfile(); render(); toast('Ajustes salvos.');
+    });
+    $('#s-mode', body).addEventListener('click', () => {
+      if (!ready()) return;
+      if (p.mode === 'tudo') { const lost = -addXp(-500, true); p.mode = 'padrao'; p.tudoStreak = 0; toast(`Modo Padrão ativado${lost ? `. −${fmt(lost)} XP` : ''}.`, 'bad'); }
+      else { p.mode = 'tudo'; toast('Tudo ou nada ativado. Voltar custa 500 XP.', 'hot'); }
+      touch(); saveProfile(); closeSheet(); render();
+    });
+    $('#s-copy', body).addEventListener('click', async () => {
+      const txt = JSON.stringify(S, null, 1);
+      try { await navigator.clipboard.writeText(txt); toast('Dados copiados.'); }
+      catch (e) { const ta = $('#s-dump', body); ta.hidden = false; ta.value = txt; ta.focus(); ta.select(); toast('Copie o texto selecionado.'); }
+    });
+    const ri = $('#s-reset', body), rb = $('#s-reset-btn', body);
+    ri.addEventListener('input', () => { rb.disabled = ri.value.trim().toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '') !== 'RECOMECAR'; });
+    rb.addEventListener('click', () => { if (!ready()) return; resetAll(); });
+  });
+}
+function resetAll() {
+  if (Store.db) { Store.put(Store.base() + '/profile', null); Object.keys(S.days).forEach(d => Store.put(Store.base() + '/lists/days/' + d, null)); S.tests.forEach(t => Store.put(Store.base() + '/lists/tests/' + t.id, null)); }
+  S = normalize({}); Store.wipe(); closeSheet(); showLanding(); go('inicio'); toast('Protocolo apagado.');
+}
+function renderTop() {
+  const p = P(), dn = p ? dayNum(today()) : 0;
+  $('#mark').setAttribute('href', p ? '#painel' : '#inicio');
+  $('#btn-settings').hidden = !p;
+  $('#top-day').textContent = p ? `Dia ${dn}${dn <= 90 ? ' de 90' : ''}` : '';
+  $('.top').style.setProperty('--day', (p ? clamp(dn / 90 * 100) : 0).toFixed(1) + '%');
+  $$('.nav [data-need]').forEach(li => { li.hidden = !p; });
+  $$('.nav [data-guest]').forEach(li => { li.hidden = !!p; });
+  $$('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.nav === current ? 'page' : 'false'));
+  updateTimerUI();
+}
+const VIEWS = ['inicio','painel','missoes','lab','protocolo','ciencia'];
+function render() {
+  renderTop();
+  if (current === 'painel' && P()) renderPainel();
+  else if (current === 'missoes' && P()) renderMissoes();
+  else if (current === 'lab' && P()) renderLab();
+  else if (current === 'protocolo') renderProtocolo();
+}
+function route() {
+  let v = (location.hash || '').slice(1);
+  if (!VIEWS.includes(v)) v = P() ? 'painel' : 'inicio';
+  if (!P() && ['painel','missoes','lab'].includes(v)) v = 'inicio';
+  if (P() && v === 'inicio') v = 'painel';
+  const changed = v !== current; current = v; if (changed && v === 'painel') sweepNext = true;
+  $$('[data-view]').forEach(el => { el.hidden = el.dataset.view !== v; });
+  render();
+  if (changed) window.scrollTo(0, 0);
+}
+function go(v) { if (location.hash.slice(1) === v) route(); else location.hash = v; }
+
+/* ---------- entrada: questionário, modo, contrato ---------- */
+let step = 1;
+function showLanding() { $('#landing').hidden = false; $('#setup').hidden = true; }
+function startSetup() {
+  if (!$('#quiz').children.length) $('#quiz').innerHTML = QUIZ.map(q => `<fieldset class="q"><legend>${esc(q.t)}</legend><div class="opts">${q.o.map(([l, v], k) => `<label class="opt"><input type="radio" name="q-${q.k}" value="${v}" id="q-${q.k}-${k}"><span>${esc(l)}</span></label>`).join('')}</div></fieldset>`).join('');
+  $('#landing').hidden = true; $('#setup').hidden = false; showStep(1); window.scrollTo(0, 0); $('#f-name').focus({preventScroll:true});
+}
+function showStep(n) {
+  step = n;
+  $$('#setup-form .step').forEach(f => { f.hidden = +f.dataset.step !== n; });
+  $('#setup-count').textContent = `Passo ${n} de 4`; $('#setup-prog').style.width = (n * 25) + '%';
+  $('#setup-next').textContent = n === 4 ? 'Assinar e começar' : 'Continuar';
+  $('#setup-err').textContent = '';
+  $('#contract-name').textContent = $('#f-name').value.trim() || 'você';
+}
+function validate(n) {
+  if (n === 1) { if (!$('#f-name').value.trim()) return 'Escreva um nome ou codinome.'; if (!$('#f-skill').value.trim()) return 'Escolha a habilidade que você vai treinar.'; if (!$('#f-wake').value) return 'Defina o horário de despertar.'; }
+  if (n === 2) { const miss = QUIZ.filter(q => !$(`input[name="q-${q.k}"]:checked`)).length; if (miss) return `Faltam ${miss} ${plural(miss, 'resposta', 'respostas')}.`; }
+  if (n === 4 && $('#f-sign').value.trim().toUpperCase() !== 'ACEITO') return 'Digite ACEITO para assinar.';
+  return '';
+}
+function createProfile() {
+  if (!ready()) return;
+  const ans = {}; QUIZ.forEach(q => { ans[q.k] = +$(`input[name="q-${q.k}"]:checked`).value; });
+  const g = k => Math.round(mean(QUIZ.filter(q => q.g === k).map(q => ans[q.k])));
+  const st = today(), mode = ($('input[name="f-mode"]:checked') || {}).value === 'padrao' ? 'padrao' : 'tudo';
+  S = normalize({profile:{name:$('#f-name').value.trim(), skill:$('#f-skill').value.trim(), wake:$('#f-wake').value, mode, stake:$('#f-stake').value.trim(), start:st, closedThrough:addDays(st, -1), quiz:ans, subBase:g('sub'), resBase:g('res'), xp:0, createdAt:Date.now(), updatedAt:Date.now()}, days:{}, tests:[]});
+  uploadAll(); go('lab'); toast('Contrato assinado. Dia 0: faça os 4 testes do diagnóstico.', 'hot');
+}
+
+/* ---------- nuvem e início ---------- */
+let lastDay = today();
+function afterLoad() {
+  let rep = null;
+  if (P()) { tickTimer(); rep = processDays(); }
+  route();
+  if (rep) showReport(rep);
+}
+function heartbeat(force) {
+  if (!settled || !P()) return;
+  tickTimer();
+  const t = today();
+  if (t !== lastDay || force === true) { lastDay = t; const rep = processDays(); if (rep) { render(); showReport(rep); } }
+}
+async function connectCloud() {
+  setSync('conectando');
+  let timedOut = false;
+  const to = setTimeout(() => { timedOut = true; if (!settled) { settled = true; setSync('local'); afterLoad(); } }, 10000);
+  try {
+    const db = await window.claude.use('db'), user = db ? await window.claude.use('user') : null;
+    const uid = user && typeof user.id === 'function' ? await user.id() : null;
+    if (!db || !uid) throw new Error('sem nuvem');
+    const base = 'data/users/' + uid, ps = await db.doc(base + '/profile').get();
+    let cloud = null;
+    if (ps && ps.exists) {
+      const [ds, ts] = await Promise.all([db.collection(base + '/lists/days').get(), db.collection(base + '/lists/tests').get()]);
+      const days = {}; (ds.docs || []).forEach(x => { const v = x.data(); if (v && v.date) days[v.date] = clone(v); });
+      cloud = normalize({profile:clone(ps.data()), days, tests:(ts.docs || []).map(x => clone(x.data()))});
+    }
+    clearTimeout(to);
+    if (timedOut && dirty) { setSync('pausado'); return; }
+    Store.db = db; Store.uid = uid;
+    if (cloud) { S = cloud; Store.local(); }
+    else if (!(ps && ps.metadata && ps.metadata.fromCache) && S.profile) uploadAll();
+    setSync('nuvem'); settled = true; afterLoad();
+  } catch (e) {
+    clearTimeout(to);
+    if (!settled) { settled = true; setSync('local'); afterLoad(); }
+  }
+}
+function wire() {
+  $$('[data-start]').forEach(b => b.addEventListener('click', () => { if (!ready()) return; if (P()) return go('painel'); startSetup(); }));
+  $('#skill-chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#f-skill').value = b.dataset.v; $$('#skill-chips button').forEach(x => x.classList.toggle('on', x === b)); });
+  $('#f-skill').addEventListener('input', () => $$('#skill-chips button').forEach(x => x.classList.toggle('on', x.dataset.v === $('#f-skill').value)));
+  $('#setup-form').addEventListener('submit', e => { e.preventDefault(); const err = validate(step); if (err) { $('#setup-err').textContent = err; return; } if (step < 4) { showStep(step + 1); window.scrollTo(0, 0); } else createProfile(); });
+  $('#setup-back').addEventListener('click', () => { if (step > 1) showStep(step - 1); else showLanding(); window.scrollTo(0, 0); });
+  $('#missoes').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act; if (a === 'toggle') toggleMission(b.dataset.id); else if (a === 'timer') startTimer(b.dataset.id); else if (a === 'cancel') cancelTimer(); });
+  $('#missoes').addEventListener('toggle', e => { const dt = e.target; if (dt.dataset && dt.dataset.why) { if (dt.open) openWhy.add(dt.dataset.why); else openWhy.delete(dt.dataset.why); } }, true);
+  $('#lab').addEventListener('click', e => { const b = e.target.closest('[data-test]'); if (b) Runner.open(b.dataset.test); });
+  $('#btn-settings').addEventListener('click', openSettings);
+  $('#runner-x').addEventListener('click', () => Runner.close());
+  $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet' || e.target.closest('[data-close]')) closeSheet(); });
+  document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#sheet').hidden) closeSheet(); else if (!$('#runner').hidden) Runner.close(); });
+  window.addEventListener('hashchange', route);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) heartbeat(true); });
+  setInterval(heartbeat, 1000);
+}
+function start(data) {
+  const local = Store.read(); if (local) S = normalize(local);
+  wire();
+  if (data && data.view && VIEWS.includes(data.view) && !location.hash) location.hash = data.view;
+  const hot = window.claude && window.claude.hot;
+  if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({view:current}));
+  if (window.claude && typeof window.claude.use === 'function') { route(); connectCloud(); }
+  else { settled = true; setSync('local'); afterLoad(); }
+}
+const hot = window.claude && window.claude.hot;
+if (hot && typeof hot.ready === 'function') hot.ready(start); else start((hot && hot.data) || {});
+})();
+</script>
+</body>
+</html>
